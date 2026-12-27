@@ -125,3 +125,4 @@ h2.line{border-color:transparent!important;background:linear-gradient(var(--y),v
 .card.s1 h3{font-size:23px}.card.s2 h3{font-size:20.5px}.card.s3 h3{font-size:18.5px}.card.s4 h3{font-size:17px}
 .card.solo{text-align:center}.card.solo h3{font-size:25px}
 @media(min-width:861px){.top .cards{grid-template-columns:repeat(3,minmax(0,1fr))}.top .solo{grid-column:1/-1}.top .s1 h3{font-size:25px}.top .s2 h3{font-size:22px}.top .s3 h3{font-size:19px}.top .solo>div{padding:22px}}
+@media(min-width:861px){.front .card:last-child:nth-child(odd){grid-column:1/-1}.front .card:last-child:nth-child(odd) .pic::before{padding-top:50%}.front .card:last-child:nth-child(odd) .pic img{object-position:50% 90%}.front .card:last-child:nth-child(odd) h3{font-size:22px}}
