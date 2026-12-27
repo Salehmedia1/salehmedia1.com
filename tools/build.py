@@ -54,14 +54,16 @@ def page(path,title,body,desc,root=''):
 <link rel="stylesheet" href="{root}style.css">
 </head>
 <body>
-<header class="wrap">
-  <div class="mast"><{big} class="name"><a href="{root or './'}">{NAME}</a></{big}><p>{ROLE}، الرياض</p></div>
-  <nav aria-label="صفحات الموقع">{nav}</nav>
+<div class="sheet">
+<header>
+  <div class="mast wrap"><{big} class="name"><a href="{root or './'}">{NAME}</a></{big}><p>{ROLE}، الرياض</p></div>
+  <nav aria-label="صفحات الموقع"><div class="wrap">{nav}</div></nav>
 </header>
 <main class="wrap">
 {head}{body}
 </main>
-<footer class="wrap"><span>{NAME}، الرياض</span>{ICONS}</footer>
+<footer><div class="wrap"><span>{NAME}، الرياض</span>{ICONS}</div></footer>
+</div>
 </body>
 </html>
 ''')
@@ -79,6 +81,8 @@ plist=lambda P:j(f'<article><h3><a href="articles/{g}.html">{e(t)}</a></h3><smal
 photo=f'<img class="portrait" src="photo.jpg" alt="صورة {NAME}">' if os.path.exists('photo.jpg') else ''
 TV=[("قناة العربية","UCahpxixMCwoANAftn6IxkTg"),("قناة الإخبارية","UCV01ajGl6nt09h40iDoHDNg")]
 live='<section class="live"><h2>بث مباشر</h2>'+j(f'<div class="tv"><button type="button" data-ch="{c}"><span aria-hidden="true">&#9654;</span> {n}</button></div>' for n,c in TV)+'<div class="radio"><b>إذاعة مونت كارلو الدولية</b><audio controls preload="none" src="https://montecarlodoualiya128k.ice.infomaniak.ch/mc-doualiya.mp3"></audio></div></section><script src="live.js"></script>'
+CLIPS=[("extra",'"التجارة" تغلق "إكسترا المدينة" وحملتها تعزز ثقة المستهلك'),("carwash","تضاعف أسعار مغاسل السيارات"),("aramco","أرامكو تخمد حريقا برأس تنورة والنفط يخسر دولارا")]
+clips='<section class="clips"><h2>قصاصات من العدد الورقي</h2><div class="three">'+j(f'<a href="img/{i}.jpg"><img src="img/{i}.jpg" alt="{e(c)}، قصاصة من صحيفة الوطن" loading="lazy"><b>{e(c)}</b></a>' for i,c in CLIPS)+'</div></section>'
 latest=f'<section><h2>جديد المقالات</h2><div class="three">{plist(posts[:3])}</div></section>' if posts else ''
 cols=j(f'<section><h2>{k}</h2>{j(item(w) for w in [x for x in v if x[0]!=LEAD[0]][:3])}</section>' for k,v in WORKS.items())
 page('index.html',NAME,f'''<div class="front">
@@ -86,7 +90,8 @@ page('index.html',NAME,f'''<div class="front">
 {latest}<div class="columns">{cols}</div>
 <a class="more" href="works.html">كل الأعمال المختارة</a></div>
   <aside>{photo}<h2>عن الكاتب</h2><p>{BIO}</p><a class="more" href="cv.html">السيرة والخبرات</a>{live}</aside>
-</div>''',f'الموقع الشخصي لـ{NAME}، {ROLE} في الرياض: أعمال صحفية ومقالات وخبرات.')
+</div>
+{clips}''',f'الموقع الشخصي لـ{NAME}، {ROLE} في الرياض: أعمال صحفية ومقالات وخبرات.')
 page('works.html','الأعمال',f'<p class="deck">مختارات مما نُشر لي في صحيفة الوطن بين 2013 و2015.</p><div class="columns">{j(f"<section><h2>{k}</h2>{j(item(w) for w in v)}</section>" for k,v in WORKS.items())}</div><a class="more" href="{ARCH}">الأرشيف الكامل في صحيفة الوطن: 233 مادة</a>',f'مختارات من أعمال {NAME} الصحفية.')
 page('articles.html','المقالات والتقارير',f'<div class="list">{plist(posts)}</div>' if posts else f'<p class="deck">هنا أنشر مقالاتي وتقاريري الجديدة. وحتى يصدر أولها، تجد ما كتبته سابقًا في <a href="works.html">صفحة الأعمال</a>.</p>',f'مقالات وتقارير {NAME}.')
 page('cv.html','السيرة والخبرات',f'''<p class="deck">{BIO}</p>
