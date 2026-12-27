@@ -40,7 +40,7 @@ footer.wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-item
 footer::before{content:"";flex-basis:100%;border-top:4px double var(--ink);margin-bottom:8px}
 .social{display:flex;gap:8px}.social a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--ink)}.social a:hover{color:var(--link)}
 @media(max-width:800px){body{font-size:16px}nav{gap:0 20px;font-size:15px}.front,.columns,.three,.jobs>li{grid-template-columns:minmax(0,1fr)}aside{border:0;border-top:1px solid var(--hair);padding:20px 0 0}}
-.live{margin-bottom:22px}
+.live{margin-top:18px}
 .tv{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;border-bottom:1px solid var(--hair)}
 .tv button{flex:1;min-height:48px;padding:0;border:0;background:none;color:inherit;font:600 16px "IBM Plex Sans Arabic",Tahoma,sans-serif;text-align:start;cursor:pointer}
 .tv button:hover{color:var(--link)}.tv button span{display:inline-block;color:var(--link);font-size:13px;margin-inline-end:6px;transform:scaleX(-1)}

@@ -85,7 +85,7 @@ page('index.html',NAME,f'''<div class="front">
   <div><article class="lead"><small>صحيفة الوطن، {day(LEAD[1])}</small><h2><a href="{W}article/{LEAD[0]}">{e(LEAD[2])}</a></h2><p>{LEAD[3]}</p></article>
 {latest}<div class="columns">{cols}</div>
 <a class="more" href="works.html">كل الأعمال المختارة</a></div>
-  <aside>{photo}{live}<h2>عن الكاتب</h2><p>{BIO}</p><a class="more" href="cv.html">السيرة والخبرات</a></aside>
+  <aside>{photo}<h2>عن الكاتب</h2><p>{BIO}</p><a class="more" href="cv.html">السيرة والخبرات</a>{live}</aside>
 </div>''',f'الموقع الشخصي لـ{NAME}، {ROLE} في الرياض: أعمال صحفية ومقالات وخبرات.')
 page('works.html','الأعمال',f'<p class="deck">مختارات مما نُشر لي في صحيفة الوطن بين 2013 و2015.</p><div class="columns">{j(f"<section><h2>{k}</h2>{j(item(w) for w in v)}</section>" for k,v in WORKS.items())}</div><a class="more" href="{ARCH}">الأرشيف الكامل في صحيفة الوطن: 233 مادة</a>',f'مختارات من أعمال {NAME} الصحفية.')
 page('articles.html','المقالات والتقارير',f'<div class="list">{plist(posts)}</div>' if posts else f'<p class="deck">هنا أنشر مقالاتي وتقاريري الجديدة. وحتى يصدر أولها، تجد ما كتبته سابقًا في <a href="works.html">صفحة الأعمال</a>.</p>',f'مقالات وتقارير {NAME}.')
