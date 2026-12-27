@@ -103,7 +103,7 @@ hero=tick+f'''<div class="hero"><div class="wrap"><div class="who"><h1>صالح 
 def pic(w):
     if not os.path.exists(f'img/t/{w[0]}.jpg'): return ''
     n=CLIP.get(w[0])
-    return f'<a class="pic" href="{f"img/{n}.jpg" if n else f"{W}article/{w[0]}"}" tabindex="-1" aria-hidden="true"><img src="img/t/{w[0]}.jpg" alt="" width="230" height="200" loading="lazy"></a>'
+    return f'<a class="pic" href="{f"img/{n}.jpg" if n else f"{W}article/{w[0]}"}" tabindex="-1" aria-hidden="true"><img src="img/t/{w[0]}.jpg" alt="" width="400" height="400" loading="lazy"></a>'
 def card(sec,w):
     tag=f'<span>{sec}</span>' if sec else ''
     return f'<article class="card"><div>{tag}<h3><a href="{W}article/{w[0]}">{e(w[2])}</a></h3><small>صحيفة الوطن، {day(w[1])}</small></div>{pic(w)}</article>'
