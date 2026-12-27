@@ -17,7 +17,10 @@ WORKS={
 "اقتصاد":[(256962,"2015-03-28","أرامكو تخمد حريقا برأس تنورة والنفط يخسر دولارا"),(244797,"2014-11-23",'"التجارة" تغلق "إكسترا المدينة" وحملتها تعزز ثقة المستهلك'),(216560,"2014-02-13",'صالح كامل لـ"الوطن": إطلاق "صنع في المدينة".. قريبا'),(259861,"2015-04-23","ارتفاع أسعار تأمين المركبات 100%"),(282060,"2015-11-30","التخفيضات الوهمية تطال التجارة الإلكترونية")],
 "ثقافة":[(219500,"2014-03-10",'باحث يتهم "أمانة المدينة" بإزالة أجزاء من جبل الرماة'),(226974,"2014-05-21",'"القيف".. أحدث حرف في "العربية"'),(277724,"2015-10-22","ناقد يثير الجدل بنفيه ثوابت الشعر الجاهلي"),(277887,"2015-10-24","فيلم سعودي: اكتشفنا أميركا قبل كولمبس"),(283877,"2015-12-16","الشنطي: الجامعات فشلت في التقاط مشروع التعريب")]}
 POL,CASES=list(WORKS)[:2]
-TOP=[(POL,w) for w in WORKS[POL][:5]]+[(CASES,w) for w in WORKS[CASES][:2]]+[("اقتصاد",WORKS["اقتصاد"][0])]
+TOP=[(k,w) for i in (259273,250929,280368,216066,256962,260381,241786,244952) for k,v in WORKS.items() for w in v if w[0]==i]
+# قصاصة الخبر إن وجدت، ومن شارك في كتابته
+CLIP={259273:"tehran",280368:"paris",216066:"fire",256962:"aramco"}
+WITH={259273:"أسماء القرافي",280368:"مهاب الأعور",244952:"سليمان العنزي",256962:"رويترز"}
 # آخر التغريدات: الأحدث أولًا
 TWEETS=[("2136158261821034657","2026-12-24","السجل العقاري يقدّم حلولًا مبتكرة ترتقي بتجربة قطاع الأعمال العقارية. #سجل_عقارك_الآن"),
 ("2136158078303375635","2026-12-24","تذكير مهم من السجل العقاري: مراجعة تفاصيل الطلب والتحقق من صحة البيانات قبل التقديم يختصر الوقت ويجعل التجربة أوضح. #سجل_عقارك_الآن"),
@@ -87,19 +90,27 @@ plist=lambda P:j(f'<article><h3><a href="articles/{g}.html">{e(t)}</a></h3><smal
 photo=f'<img class="portrait" src="photo.jpg" alt="صورة {NAME}">' if os.path.exists('photo.jpg') else ''
 TV=[("قناة العربية","UCahpxixMCwoANAftn6IxkTg"),("قناة الإخبارية","UCV01ajGl6nt09h40iDoHDNg")]
 live='<section class="live"><h2>بث مباشر</h2>'+j(f'<div class="tv"><button type="button" data-ch="{c}"><span aria-hidden="true">&#9654;</span> {n}</button></div>' for n,c in TV)+'<div class="radio"><b>إذاعة مونت كارلو الدولية</b><audio controls preload="none" src="https://montecarlodoualiya128k.ice.infomaniak.ch/mc-doualiya.mp3"></audio></div></section><script src="live.js"></script>'
-CLIPS=[("extra",'"التجارة" تغلق "إكسترا المدينة" وحملتها تعزز ثقة المستهلك'),("carwash","تضاعف أسعار مغاسل السيارات"),("aramco","أرامكو تخمد حريقا برأس تنورة والنفط يخسر دولارا")]
-clips='<section class="clips"><h2>قصاصات من العدد الورقي</h2><div class="three">'+j(f'<a href="img/{i}.jpg"><img src="img/{i}.jpg" alt="{e(c)}، قصاصة من صحيفة الوطن" loading="lazy"><b>{e(c)}</b></a>' for i,c in CLIPS)+'</div></section>'
+def size(i):
+    d=open(f'img/{i}.jpg','rb').read(); k=2
+    while d[k+1] not in (0xC0,0xC1,0xC2): k+=2+int.from_bytes(d[k+2:k+4],'big')
+    return int.from_bytes(d[k+7:k+9],'big'),int.from_bytes(d[k+5:k+7],'big')
+CLIPS=[("tehran","الفشل يدفع طهران لاختلاق الإشاعات","أسماء القرافي"),("fire","فاجعة المدينة، تصوير: صالح الشيخ",""),("paris","مدن العالم تتضامن مع باريس","مهاب الأعور"),("safety","التقنية تواكب الهجمات بالتحقق من السلامة","مهاب الأعور"),("doors","100 باب للمسجد النبوي.. تجسد فنون العمارة الإسلامية",""),("aramco","أرامكو تخمد حريقا برأس تنورة والنفط يخسر دولارا","رويترز"),("ibrad",'مساجد تطبق "الإبراد".. و"الإسلامية" تلوح بالعقوبات',"طلال السناني"),("vendors",'الاستعانة بـ"مراقبين موسميين" للحد من الباعة الجائلين في المدينة المنورة',""),("qeef",'"القيف" يفجر خلافا لغويا في الجامعة الإسلامية',""),("extra",'"التجارة" تغلق "إكسترا المدينة" وحملتها تعزز ثقة المستهلك',""),("sites",'المواقع التاريخية تستقطب زائري "طيبة"',""),("carwash","تضاعف أسعار مغاسل السيارات",""),("tutors","معلمو الخصوصية يستنفرون والمدارس تواجههم بالتقوية","")]
+clips='<section class="clips"><h2>قصاصات من العدد الورقي</h2><div class="wall">'+j(f'<a href="img/{i}.jpg"><img src="img/{i}.jpg" alt="{e(c)}، قصاصة من صحيفة الوطن" width="{size(i)[0]}" height="{size(i)[1]}" loading="lazy"><b>{e(c)}</b>{f"<small>بالاشتراك مع {n}</small>" if n else ""}</a>' for i,c,n in CLIPS)+'</div></section>'
 latest=f'<section><h2>جديد المقالات</h2><div class="three">{plist(posts[:3])}</div></section>' if posts else ''
 hot=BIO.replace('التحرير الصحفي','<a href="works.html">التحرير الصحفي</a>').replace('الرصد والتحليل الإعلامي','<a href="about.html">الرصد والتحليل الإعلامي</a>')
 tick='<section class="ticker" aria-label="آخر الأخبار من سبق" hidden><div class="wrap"><b>آخر الأخبار</b><div class="run"><ul></ul></div><button type="button" aria-label="إيقاف الشريط">❚❚</button></div></section><script src="ticker.js"></script>'
 hero=tick+f'''<div class="hero"><div class="wrap"><div class="who"><h1>صالح الشيخ</h1><p class="say">{hot}</p>{ICONS}<a class="next" href="about.html">نبذة عني</a></div><img class="face" src="img/hero.jpg" alt="صورة {NAME}" width="1080" height="1080"></div></div>
 '''
-card=lambda s,w:f'<article class="card"><span>{s}</span><h3><a href="{W}article/{w[0]}">{e(w[2])}</a></h3><small>صحيفة الوطن، {day(w[1])}</small></article>'
-cards=j(card(k,w) for k,w in TOP)
+def card(sec,w,pic=False):
+    n,by=CLIP.get(w[0]) if pic else None,WITH.get(w[0])
+    img=f'<a class="pic" href="img/{n}.jpg"><img src="img/{n}.jpg" alt="قصاصة الخبر من العدد الورقي" loading="lazy"></a>' if n else ''
+    tag=f'<span>{sec}</span>' if sec else ''
+    return f'<article class="card{" has" if n else ""}">{img}<div>{tag}<h3><a href="{W}article/{w[0]}">{e(w[2])}</a></h3><small>صحيفة الوطن، {day(w[1])}{f"<br>بالاشتراك مع {by}" if by else ""}</small></div></article>'
+cards=j(card(k,w,True) for k,w in TOP)
 tweets=j(f'<li><a href="https://x.com/Salehmedia1/status/{i}">{e(t)}</a><small>{day(d)}</small></li>' for i,d,t in TWEETS)
 page('index.html',NAME,(hero,f'''<div class="front"><div>{latest}<section><h2>أبرز الأعمال</h2><div class="cards">{cards}</div><a class="btn" href="works.html">كل الأعمال</a></section></div><aside>{live}<section class="tweets"><h2>آخر تغريداتي</h2><div class="feed" hidden></div><ul class="lines mine">{tweets}</ul><a class="btn" href="https://x.com/Salehmedia1">@Salehmedia1</a></section><script src="tweets.js"></script></aside></div>
 {clips}<script src="intro.js"></script>'''),f'الموقع الشخصي لـ{NAME}، {ROLE} في الرياض: أعمال صحفية ومقالات وخبرات.')
-page('works.html','الأعمال',f'<p class="deck">مختارات مما نُشر لي في صحيفة الوطن بين 2013 و2015.</p><section class="top"><h2>{POL}</h2><div class="cards">{j(card("",w).replace("<span></span>","") for w in WORKS[POL])}</div></section><div class="columns">{j(f"<section><h2>{k}</h2>{j(item(w) for w in v)}</section>" for k,v in list(WORKS.items())[1:])}</div><a class="btn" href="{ARCH}">الأرشيف الكامل في صحيفة الوطن: 233 مادة</a>',f'مختارات من أعمال {NAME} الصحفية.')
+page('works.html','الأعمال',f'<p class="deck">مختارات مما نُشر لي في صحيفة الوطن بين 2013 و2015.</p><section class="top"><h2>{POL}</h2><div class="cards">{j(card("",w) for w in WORKS[POL])}</div></section><div class="columns">{j(f"<section><h2>{k}</h2>{j(item(w) for w in v)}</section>" for k,v in list(WORKS.items())[1:])}</div><a class="btn" href="{ARCH}">الأرشيف الكامل في صحيفة الوطن: 233 مادة</a>',f'مختارات من أعمال {NAME} الصحفية.')
 page('articles.html','المقالات والتقارير',f'<div class="list">{plist(posts)}</div>' if posts else f'<p class="deck">هنا أنشر مقالاتي وتقاريري الجديدة. وحتى يصدر أولها، تجد ما كتبته سابقًا في <a href="works.html">صفحة الأعمال</a>.</p>',f'مقالات وتقارير {NAME}.')
 STORY=["بدأت محررًا في صحيفة الوطن عام 2011، ونُشرت لي فيها 233 مادة بين خبر وتقرير، في المحليات والاقتصاد والثقافة. وفي 2015 تعاونت مع قناة العربية في التغطيات الميدانية والمقابلات التلفزيونية.",
 "ثم انتقلت من الصحافة إلى الاتصال المؤسسي: تدربت في إعلام شركة المياه الوطنية، وعملت أخصائيًا إعلاميًا في جمعية مكنون، أكتب بياناتها الصحفية وأنسّق مع شركائها الإعلاميين.",
