@@ -20,7 +20,7 @@ main.wrap{padding-top:clamp(24px,4vw,40px)}
 .lead h2{font-size:clamp(28px,4.6vw,50px);margin:8px 0 12px}.lead p{font-size:19px;max-width:58ch;margin:0}
 aside{border-inline-start:1px solid var(--hair);padding-inline-start:clamp(20px,3vw,36px)}
 aside h2{font-size:20px}aside p{margin:6px 0 10px;font-size:16px}
-.portrait{display:block;width:100%;max-width:260px;aspect-ratio:1;object-fit:cover;margin-bottom:14px}
+.portrait{display:block;width:100%;max-width:180px;aspect-ratio:1;object-fit:cover;margin-bottom:14px}
 .columns,.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,3vw,40px)}
 section>h2{font-size:22px;border-top:3px solid var(--ink);border-bottom:1px solid var(--hair);padding:8px 0;margin-bottom:4px}
 section article,.list article{padding:14px 0;border-bottom:1px solid var(--hair)}
