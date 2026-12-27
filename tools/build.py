@@ -18,9 +18,8 @@ WORKS={
 "ثقافة":[(219500,"2014-03-10",'باحث يتهم "أمانة المدينة" بإزالة أجزاء من جبل الرماة'),(226974,"2014-05-21",'"القيف".. أحدث حرف في "العربية"'),(277724,"2015-10-22","ناقد يثير الجدل بنفيه ثوابت الشعر الجاهلي"),(277887,"2015-10-24","فيلم سعودي: اكتشفنا أميركا قبل كولمبس"),(283877,"2015-12-16","الشنطي: الجامعات فشلت في التقاط مشروع التعريب")]}
 POL,CASES=list(WORKS)[:2]
 TOP=[(k,w) for i in (259273,250929,280368,216066,256962,260381,241786,244952) for k,v in WORKS.items() for w in v if w[0]==i]
-# قصاصة الخبر إن وجدت، ومن شارك في كتابته
+# قصاصة الخبر إن وجدت
 CLIP={259273:"tehran",280368:"paris",216066:"fire",256962:"aramco"}
-WITH={259273:"أسماء القرافي",280368:"مهاب الأعور",244952:"سليمان العنزي",256962:"رويترز"}
 # آخر التغريدات: الأحدث أولًا
 TWEETS=[("2136158261821034657","2026-12-24","السجل العقاري يقدّم حلولًا مبتكرة ترتقي بتجربة قطاع الأعمال العقارية. #سجل_عقارك_الآن"),
 ("2136158078303375635","2026-12-24","تذكير مهم من السجل العقاري: مراجعة تفاصيل الطلب والتحقق من صحة البيانات قبل التقديم يختصر الوقت ويجعل التجربة أوضح. #سجل_عقارك_الآن"),
@@ -94,18 +93,18 @@ def size(i):
     d=open(f'img/{i}.jpg','rb').read(); k=2
     while d[k+1] not in (0xC0,0xC1,0xC2): k+=2+int.from_bytes(d[k+2:k+4],'big')
     return int.from_bytes(d[k+7:k+9],'big'),int.from_bytes(d[k+5:k+7],'big')
-CLIPS=[("tehran","الفشل يدفع طهران لاختلاق الإشاعات","أسماء القرافي"),("fire","فاجعة المدينة، تصوير: صالح الشيخ",""),("paris","مدن العالم تتضامن مع باريس","مهاب الأعور"),("safety","التقنية تواكب الهجمات بالتحقق من السلامة","مهاب الأعور"),("doors","100 باب للمسجد النبوي.. تجسد فنون العمارة الإسلامية",""),("aramco","أرامكو تخمد حريقا برأس تنورة والنفط يخسر دولارا","رويترز"),("ibrad",'مساجد تطبق "الإبراد".. و"الإسلامية" تلوح بالعقوبات',"طلال السناني"),("vendors",'الاستعانة بـ"مراقبين موسميين" للحد من الباعة الجائلين في المدينة المنورة',""),("qeef",'"القيف" يفجر خلافا لغويا في الجامعة الإسلامية',""),("extra",'"التجارة" تغلق "إكسترا المدينة" وحملتها تعزز ثقة المستهلك',""),("sites",'المواقع التاريخية تستقطب زائري "طيبة"',""),("carwash","تضاعف أسعار مغاسل السيارات",""),("tutors","معلمو الخصوصية يستنفرون والمدارس تواجههم بالتقوية","")]
-clips='<section class="clips"><h2>قصاصات من العدد الورقي</h2><div class="wall">'+j(f'<a href="img/{i}.jpg"><img src="img/{i}.jpg" alt="{e(c)}، قصاصة من صحيفة الوطن" width="{size(i)[0]}" height="{size(i)[1]}" loading="lazy"><b>{e(c)}</b>{f"<small>بالاشتراك مع {n}</small>" if n else ""}</a>' for i,c,n in CLIPS)+'</div></section>'
+CLIPS=[("tehran","الفشل يدفع طهران لاختلاق الإشاعات"),("fire","فاجعة المدينة، تصوير: صالح الشيخ"),("paris","مدن العالم تتضامن مع باريس"),("safety","التقنية تواكب الهجمات بالتحقق من السلامة"),("doors","100 باب للمسجد النبوي.. تجسد فنون العمارة الإسلامية"),("aramco","أرامكو تخمد حريقا برأس تنورة والنفط يخسر دولارا"),("ibrad",'مساجد تطبق "الإبراد".. و"الإسلامية" تلوح بالعقوبات'),("vendors",'الاستعانة بـ"مراقبين موسميين" للحد من الباعة الجائلين في المدينة المنورة'),("qeef",'"القيف" يفجر خلافا لغويا في الجامعة الإسلامية'),("extra",'"التجارة" تغلق "إكسترا المدينة" وحملتها تعزز ثقة المستهلك'),("sites",'المواقع التاريخية تستقطب زائري "طيبة"'),("carwash","تضاعف أسعار مغاسل السيارات"),("tutors","معلمو الخصوصية يستنفرون والمدارس تواجههم بالتقوية")]
+clips='<section class="clips"><h2>قصاصات من العدد الورقي</h2><div class="wall">'+j(f'<a href="img/{i}.jpg"><img src="img/{i}.jpg" alt="{e(c)}، قصاصة من صحيفة الوطن" width="{size(i)[0]}" height="{size(i)[1]}" loading="lazy"><b>{e(c)}</b></a>' for i,c in CLIPS)+'</div></section>'
 latest=f'<section><h2>جديد المقالات</h2><div class="three">{plist(posts[:3])}</div></section>' if posts else ''
 hot=BIO.replace('التحرير الصحفي','<a href="works.html">التحرير الصحفي</a>').replace('الرصد والتحليل الإعلامي','<a href="about.html">الرصد والتحليل الإعلامي</a>')
 tick='<section class="ticker" aria-label="آخر الأخبار من سبق" hidden><div class="wrap"><b>آخر الأخبار</b><div class="run"><ul></ul></div><button type="button" aria-label="إيقاف الشريط">❚❚</button></div></section><script src="ticker.js"></script>'
 hero=tick+f'''<div class="hero"><div class="wrap"><div class="who"><h1>صالح الشيخ</h1><p class="say">{hot}</p>{ICONS}<a class="next" href="about.html">نبذة عني</a></div><img class="face" src="img/hero.jpg" alt="صورة {NAME}" width="1080" height="1080"></div></div>
 '''
 def card(sec,w,pic=False):
-    n,by=CLIP.get(w[0]) if pic else None,WITH.get(w[0])
+    n=CLIP.get(w[0]) if pic else None
     img=f'<a class="pic" href="img/{n}.jpg"><img src="img/{n}.jpg" alt="قصاصة الخبر من العدد الورقي" loading="lazy"></a>' if n else ''
     tag=f'<span>{sec}</span>' if sec else ''
-    return f'<article class="card{" has" if n else ""}">{img}<div>{tag}<h3><a href="{W}article/{w[0]}">{e(w[2])}</a></h3><small>صحيفة الوطن، {day(w[1])}{f"<br>بالاشتراك مع {by}" if by else ""}</small></div></article>'
+    return f'<article class="card{" has" if n else ""}">{img}<div>{tag}<h3><a href="{W}article/{w[0]}">{e(w[2])}</a></h3><small>صحيفة الوطن، {day(w[1])}</small></div></article>'
 cards=j(card(k,w,True) for k,w in TOP)
 tweets=j(f'<li><a href="https://x.com/Salehmedia1/status/{i}">{e(t)}</a><small>{day(d)}</small></li>' for i,d,t in TWEETS)
 page('index.html',NAME,(hero,f'''<div class="front"><div>{latest}<section><h2>أبرز الأعمال</h2><div class="cards">{cards}</div><a class="btn" href="works.html">كل الأعمال</a></section></div><aside>{live}<section class="tweets"><h2>آخر تغريداتي</h2><div class="feed" hidden></div><ul class="lines mine">{tweets}</ul><a class="btn" href="https://x.com/Salehmedia1">@Salehmedia1</a></section><script src="tweets.js"></script></aside></div>
