@@ -15,3 +15,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   addEventListener('beforeprint', rest);
   document.addEventListener('focusin', e => { const el = e.target.closest('.rv'); if (el) show([el]); });
 }
+// زر السيرة: علامة صح بعد الضغط
+document.querySelector('.cv')?.addEventListener('click', e => {
+  const b = e.currentTarget; b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 2600);
+});
