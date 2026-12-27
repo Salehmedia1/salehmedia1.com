@@ -41,7 +41,9 @@ button:focus-visible{outline:3px solid #1d1d1d;outline-offset:4px}
 {
   const salt = '{salt}', iv = '{iv}', data = '{data}';
   const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-  const store = { get() { try { return localStorage.getItem('gate'); } catch { return null; } }, set(v) { try { localStorage.setItem('gate', v); } catch {} } };
+  // الدخول يبقى لهذه الزيارة فقط، ثم يرجع القفل على الجهاز نفسه
+  try { localStorage.removeItem('gate'); } catch {}
+  const store = { get() { try { return sessionStorage.getItem('gate'); } catch { return null; } }, set(v) { try { sessionStorage.setItem('gate', v); } catch {} } };
   const open = async raw => {
     const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
     const page = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(iv) }, key, bytes(data)));
