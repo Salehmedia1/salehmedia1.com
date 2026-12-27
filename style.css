@@ -98,8 +98,6 @@ nav{justify-content:center;font-size:17px}
 .tweets{margin-top:26px;border-top:3px solid var(--y);padding-top:14px}.tweets p{margin:4px 0 0}.tweets .btn{margin-top:14px;direction:ltr}
 .feed{max-height:460px;overflow:auto}.feed.wait{height:0;overflow:hidden}.feed[hidden]{display:none}
 /* أبرز الأعمال */
-.card:first-child{background:#1d1d1d;color:#fff;border-color:#1d1d1d;border-top-color:var(--y);grid-column:span 2;padding:22px}
-.card:first-child span{color:var(--y)}.card:first-child h3{font-size:clamp(23px,2.7vw,31px)}.card:first-child small{color:#cfcfcf}.card:first-child a:hover{color:var(--y)}
 .top{margin-bottom:44px}.top .cards{margin-top:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
 .mine a{display:block;text-decoration:none;line-height:1.75}
 @media(max-width:860px){.cards,.top .cards{grid-template-columns:minmax(0,1fr)}.card:first-child{grid-column:auto}}
