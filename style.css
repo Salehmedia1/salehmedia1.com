@@ -33,7 +33,7 @@ article a{text-decoration:none}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(24px,4vw,56px)}
 .cols p{margin:8px 0 28px}
 .lines li{padding:9px 0;border-bottom:1px solid var(--hair)}
-.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px 28px}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 28px}
 .contact a{display:flex;gap:14px;align-items:center;padding:10px 0;text-decoration:none}
 .contact svg{flex:none}.contact b{display:block;font-weight:600;text-align:right;overflow-wrap:anywhere}
 footer{margin-top:48px;padding-bottom:32px;color:var(--soft);font-size:14.5px}
