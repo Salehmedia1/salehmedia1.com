@@ -1,0 +1,21 @@
+name: تجربة جلب العناوين
+on:
+  push:
+    branches: [news-test]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir out
+          python3 tools/news.py out/news.json > out/log.txt 2>&1 || true
+          tail -3 out/log.txt
+          cd out && git init -q -b news && git add -A
+          git -c user.name=news -c user.email=news@users.noreply.github.com commit -qm "نتيجة التجربة"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" news
+        env:
+          GH_TOKEN: ${{ github.token }}
