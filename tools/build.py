@@ -33,9 +33,9 @@ NAV=[("index.html","الرئيسية"),("works.html","الأعمال"),("article
 def page(path,title,body,desc,root=''):
     home=path=='index.html'; url="https://salehmedia1.com/"+('' if home else path)
     t=f'{NAME} | {ROLE}' if home else f'{title} | {NAME}'
-    big='h1' if home else 'p'
     nav=j(f'<a href="{root+f if f!="index.html" else (root or "./")}"{" aria-current=page" if f==path else ""}>{n}</a>' for f,n in NAV)
     head='' if home else f'<h1 class="title">{e(title)}</h1>'
+    hero,body=body if isinstance(body,tuple) else ('',body)
     open(path,'w',encoding='utf-8').write(f'''<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -55,11 +55,8 @@ def page(path,title,body,desc,root=''):
 </head>
 <body>
 <div class="sheet">
-<header>
-  <div class="mast wrap"><{big} class="name"><a href="{root or './'}">{NAME}</a></{big}><p>{ROLE}، الرياض</p></div>
-  <nav aria-label="صفحات الموقع"><div class="wrap">{nav}</div></nav>
-</header>
-<main class="wrap">
+<header><div class="wrap bar"><a class="name" href="{root or './'}">{NAME}<small>{ROLE}</small></a><nav aria-label="صفحات الموقع">{nav}</nav></div></header>
+{hero}<main class="wrap">
 {head}{body}
 </main>
 <footer><div class="wrap"><span>{NAME}، الرياض</span>{ICONS}</div></footer>
@@ -85,14 +82,13 @@ CLIPS=[("extra",'"التجارة" تغلق "إكسترا المدينة" وحم�
 clips='<section class="clips"><h2>قصاصات من العدد الورقي</h2><div class="three">'+j(f'<a href="img/{i}.jpg"><img src="img/{i}.jpg" alt="{e(c)}، قصاصة من صحيفة الوطن" loading="lazy"><b>{e(c)}</b></a>' for i,c in CLIPS)+'</div></section>'
 latest=f'<section><h2>جديد المقالات</h2><div class="three">{plist(posts[:3])}</div></section>' if posts else ''
 cols=j(f'<section><h2>{k}</h2>{j(item(w) for w in [x for x in v if x[0]!=LEAD[0]][:3])}</section>' for k,v in WORKS.items())
-page('index.html',NAME,f'''<div class="front">
-  <div><article class="lead"><small>صحيفة الوطن، {day(LEAD[1])}</small><h2><a href="{W}article/{LEAD[0]}">{e(LEAD[2])}</a></h2><p>{LEAD[3]}</p></article>
-{latest}<div class="columns">{cols}</div>
-<a class="more" href="works.html">كل الأعمال المختارة</a></div>
-  <aside>{photo}<h2>عن الكاتب</h2><p>{BIO}</p><a class="more" href="cv.html">السيرة والخبرات</a>{live}</aside>
-</div>
-{clips}''',f'الموقع الشخصي لـ{NAME}، {ROLE} في الرياض: أعمال صحفية ومقالات وخبرات.')
-page('works.html','الأعمال',f'<p class="deck">مختارات مما نُشر لي في صحيفة الوطن بين 2013 و2015.</p><div class="columns">{j(f"<section><h2>{k}</h2>{j(item(w) for w in v)}</section>" for k,v in WORKS.items())}</div><a class="more" href="{ARCH}">الأرشيف الكامل في صحيفة الوطن: 233 مادة</a>',f'مختارات من أعمال {NAME} الصحفية.')
+hero=f'''<div class="hero"><div class="wrap"><div class="who"><h1>{NAME}</h1><p class="role">{ROLE}، الرياض</p><p>{BIO}</p><a class="btn" href="works.html">الأعمال</a> <a class="btn line" href="cv.html">السيرة والخبرات</a></div>{photo}</div></div>
+'''
+card=lambda s,w:f'<article class="card"><span>{s}</span><h3><a href="{W}article/{w[0]}">{e(w[2])}</a></h3><small>صحيفة الوطن، {day(w[1])}</small></article>'
+cards=j(card(k,w) for r in range(2) for k,v in WORKS.items() for w in [v[r]])
+page('index.html',NAME,(hero,f'''<div class="front"><div>{latest}<section><h2>أعمال مختارة</h2><div class="cards">{cards}</div><a class="btn" href="works.html">كل الأعمال</a></section></div><aside>{live}</aside></div>
+{clips}'''),f'الموقع الشخصي لـ{NAME}، {ROLE} في الرياض: أعمال صحفية ومقالات وخبرات.')
+page('works.html','الأعمال',f'<p class="deck">مختارات مما نُشر لي في صحيفة الوطن بين 2013 و2015.</p><div class="columns">{j(f"<section><h2>{k}</h2>{j(item(w) for w in v)}</section>" for k,v in WORKS.items())}</div><a class="btn" href="{ARCH}">الأرشيف الكامل في صحيفة الوطن: 233 مادة</a>',f'مختارات من أعمال {NAME} الصحفية.')
 page('articles.html','المقالات والتقارير',f'<div class="list">{plist(posts)}</div>' if posts else f'<p class="deck">هنا أنشر مقالاتي وتقاريري الجديدة. وحتى يصدر أولها، تجد ما كتبته سابقًا في <a href="works.html">صفحة الأعمال</a>.</p>',f'مقالات وتقارير {NAME}.')
 page('cv.html','السيرة والخبرات',f'''<p class="deck">{BIO}</p>
 <section><h2>الخبرات</h2><ol class="jobs">{j(f'<li><div><h3>{t}</h3><p>{o}</p><small>{y}</small></div>{"<ul>"+j(f"<li>{b}</li>" for b in B)+"</ul>" if B else ""}</li>' for t,o,y,B in JOBS)}</ol></section>
