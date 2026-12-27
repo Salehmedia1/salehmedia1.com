@@ -53,7 +53,7 @@ def page(path,title,body,desc,root=''):
 </head>
 <body>
 <div class="sheet">
-<header><div class="wrap bar"><a class="name" href="{root or './'}">{NAME}<small>{ROLE}</small></a><nav aria-label="صفحات الموقع">{nav}</nav></div></header>
+<header><div class="wrap bar"><a class="name" href="{root or './'}"><b>صالح أحمد</b> <i>الشيخ</i><small>{ROLE}</small></a><nav aria-label="صفحات الموقع">{nav}</nav></div></header>
 {hero}<main class="wrap">
 {head}{body}
 </main>
@@ -80,7 +80,8 @@ CLIPS=[("extra",'"التجارة" تغلق "إكسترا المدينة" وحم�
 clips='<section class="clips"><h2>قصاصات من العدد الورقي</h2><div class="three">'+j(f'<a href="img/{i}.jpg"><img src="img/{i}.jpg" alt="{e(c)}، قصاصة من صحيفة الوطن" loading="lazy"><b>{e(c)}</b></a>' for i,c in CLIPS)+'</div></section>'
 latest=f'<section><h2>جديد المقالات</h2><div class="three">{plist(posts[:3])}</div></section>' if posts else ''
 cols=j(f'<section><h2>{k}</h2>{j(item(w) for w in [x for x in v if x[0]!=LEAD[0]][:3])}</section>' for k,v in WORKS.items())
-hero=f'''<div class="hero"><div class="wrap"><div class="who"><h1>{NAME}</h1><p class="role">{ROLE}، الرياض</p><p>{BIO}</p><a class="btn" href="works.html">الأعمال</a> <a class="btn line" href="about.html">نبذة عني</a></div>{photo}</div></div>
+hot=BIO.replace('التحرير الصحفي','<a href="works.html">التحرير الصحفي</a>').replace('الرصد والتحليل الإعلامي','<a href="about.html">الرصد والتحليل الإعلامي</a>')
+hero=f'''<div class="hero"><div class="wrap"><div class="who"><h1>أنا صالح الشيخ.</h1><p class="say">{hot}</p>{ICONS}<a class="next" href="about.html">نبذة عني</a></div><img class="face" src="img/hero.jpg" alt="صورة {NAME}" width="1080" height="1080"></div></div>
 '''
 card=lambda s,w:f'<article class="card"><span>{s}</span><h3><a href="{W}article/{w[0]}">{e(w[2])}</a></h3><small>صحيفة الوطن، {day(w[1])}</small></article>'
 cards=j(card(k,w) for r in range(2) for k,v in WORKS.items() for w in [v[r]])
