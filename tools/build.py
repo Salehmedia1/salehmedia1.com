@@ -7,7 +7,7 @@ def day(s):
     y,m,d=map(int,s.split('-')); return f'{d} {MONTHS[m-1]} {y}'
 e=html.escape; j=''.join
 NAME,ROLE="صالح أحمد الشيخ","أخصائي اتصال وإعلام"
-BIO="أخصائي اتصال وإعلام بخبرة صحفية وإدارية، في التحرير الصحفي، والرصد والتحليل الإعلامي، والتنسيق مع وسائل الإعلام."
+BIO="أخصائي اتصال وإعلام بخبرة صحفية وإدارية، في التحرير الصحفي والرصد والتحليل الإعلامي."
 W="https://www.alwatan.com.sa/"
 ARCH=W+"author/%D8%B5%D8%A7%D9%84%D8%AD-%D8%A7%D9%84%D8%B4%D9%8A%D8%AE"
 LEAD=(207429,"2013-11-29",'"مخالفون" يحتلون مبنى أمام إدارة "وافدي المدينة"',"عمالة مخالفة لأنظمة الإقامة والعمل سكنت مبنى لم يكتمل أمام إدارة الوافدين في المدينة المنورة، تطالب بترحيلها، والجوازات تؤكد أن إجراءاتها مستمرة كل يوم.")
@@ -81,7 +81,7 @@ clips='<section class="clips"><h2>قصاصات من العدد الورقي</h2>
 latest=f'<section><h2>جديد المقالات</h2><div class="three">{plist(posts[:3])}</div></section>' if posts else ''
 cols=j(f'<section><h2>{k}</h2>{j(item(w) for w in [x for x in v if x[0]!=LEAD[0]][:3])}</section>' for k,v in WORKS.items())
 hot=BIO.replace('التحرير الصحفي','<a href="works.html">التحرير الصحفي</a>').replace('الرصد والتحليل الإعلامي','<a href="about.html">الرصد والتحليل الإعلامي</a>')
-hero=f'''<div class="hero"><div class="wrap"><div class="who"><h1>أنا صالح الشيخ.</h1><p class="say">{hot}</p>{ICONS}<a class="next" href="about.html">نبذة عني</a></div><img class="face" src="img/hero.jpg" alt="صورة {NAME}" width="1080" height="1080"></div></div>
+hero=f'''<div class="hero"><div class="wrap"><div class="who"><h1>صالح الشيخ</h1><p class="say">{hot}</p>{ICONS}<a class="next" href="about.html">نبذة عني</a></div><img class="face" src="img/hero.jpg" alt="صورة {NAME}" width="1080" height="1080"></div></div>
 '''
 card=lambda s,w:f'<article class="card"><span>{s}</span><h3><a href="{W}article/{w[0]}">{e(w[2])}</a></h3><small>صحيفة الوطن، {day(w[1])}</small></article>'
 cards=j(card(k,w) for r in range(2) for k,v in WORKS.items() for w in [v[r]])

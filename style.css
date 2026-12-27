@@ -1,5 +1,5 @@
-@font-face{font-family:"Site Arabic";font-weight:100 900;font-display:swap;src:url(fonts/latin.woff2) format("woff2")}
-@font-face{font-family:"Site Arabic";font-weight:100 900;font-display:swap;src:url(fonts/arabic.woff2) format("woff2");unicode-range:U+600-6FF,U+750-77F,U+870-8FF,U+200C-200E,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Site Arabic";font-weight:200 1000;font-display:swap;src:url(fonts/latin.woff2) format("woff2")}
+@font-face{font-family:"Site Arabic";font-weight:200 1000;font-display:swap;src:url(fonts/arabic.woff2) format("woff2");unicode-range:U+600-6FF,U+750-77F,U+870-8FF,U+200C-200E,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
 :root{color-scheme:light;--g:#1d1d1d;--g2:#111;--y:#eeb422;--ink:#1d1d1d;--soft:#5c5c5c;--hair:#dcdcda;--tint:#f3f3f2}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.8 "Site Arabic",Tahoma,sans-serif}
@@ -71,8 +71,8 @@ nav a+a{border-inline-start:0}
 .say a{color:var(--y);text-decoration:none}.say a:hover{text-decoration:underline}
 .hero .social{gap:10px}.hero .social a{width:44px;height:44px;border-radius:50%;background:#1d1d1d;color:#fff}.hero .social a:hover{background:var(--g)}
 .next{display:inline-block;margin-top:30px;padding:8px 16px;border-inline-start:2px solid #888;font-weight:700;text-decoration:none}
-.face{display:block;align-self:end;width:100%;height:auto;mix-blend-mode:multiply;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.who{padding:26px 0 0}.face{width:min(100%,400px);margin:0 auto}.name{font-size:24px}}
+.face{display:block;align-self:end;width:100%;margin-top:30px;height:auto;mix-blend-mode:multiply;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.who{padding:26px 0 0}.face{width:min(100%,400px);margin:18px auto 0}.name{font-size:24px}}
 nav a:hover,nav [aria-current],.card,.columns h2,main>section h2{border-color:var(--y)}.card{border-color:var(--hair);border-top-color:var(--y)}
 .columns article,.list article{border-color:var(--hair)}.hero .social a:hover,.social a:hover,.btn:hover{background:var(--y);border-color:var(--y);color:#1d1d1d}
 .next{border-color:var(--y)}.tv button span,.contact svg,.jobs li::marker{color:var(--y)}.bit.icon{background:var(--y);color:#1d1d1d}a:hover{color:#8a6300}.name:hover{color:inherit}.about .deck,.title{color:#1d1d1d}
