@@ -1,7 +1,9 @@
+@font-face{font-family:"Site Arabic";font-weight:100 900;font-display:swap;src:url(fonts/latin.woff2) format("woff2")}
+@font-face{font-family:"Site Arabic";font-weight:100 900;font-display:swap;src:url(fonts/arabic.woff2) format("woff2");unicode-range:U+600-6FF,U+750-77F,U+870-8FF,U+200C-200E,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
 :root{color-scheme:light;--g:#0b4f3c;--g2:#083a2c;--ink:#16211d;--soft:#56645e;--hair:#d5ddd9;--tint:#f1f5f3}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif}
-h1,h2,h3{font-weight:700;line-height:1.45;margin:0;text-wrap:balance}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.8 "Site Arabic",Tahoma,sans-serif}
+h1,h2,h3{font-weight:800;line-height:1.45;margin:0;text-wrap:balance}
 a{color:inherit;text-underline-offset:5px}a:hover{color:var(--g)}h3 a{text-decoration:none}
 :focus-visible{outline:3px solid #d89a2b;outline-offset:2px}
 small{display:block;color:var(--soft);font-size:14.5px;font-weight:400}
@@ -42,7 +44,7 @@ main>section:not(.clips){margin-bottom:40px}.lines li{padding:9px 0;border-botto
 .contact svg{flex:none;color:var(--g)}.contact b{display:block;font-size:18px;font-weight:600;text-align:right;overflow-wrap:anywhere}
 .read{max-width:68ch}.read p{font-size:19px;line-height:2}
 .tv{border-bottom:1px solid var(--hair)}
-.tv button{width:100%;min-height:50px;padding:0;border:0;background:none;color:inherit;font:600 16px "IBM Plex Sans Arabic",Tahoma,sans-serif;text-align:start;cursor:pointer}
+.tv button{width:100%;min-height:50px;padding:0;border:0;background:none;color:inherit;font:600 16px "Site Arabic",Tahoma,sans-serif;text-align:start;cursor:pointer}
 .tv button:hover{color:var(--g)}.tv button span{display:inline-block;color:var(--g);font-size:13px;margin-inline-end:6px;transform:scaleX(-1)}
 .tv iframe{display:block;width:100%;aspect-ratio:16/9;border:0;margin-bottom:12px}
 .radio{padding-top:12px}.radio b{display:block;font-weight:600;font-size:16px;margin-bottom:6px}.radio audio{display:block;width:100%;height:44px}
