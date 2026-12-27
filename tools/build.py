@@ -7,7 +7,7 @@ def day(s):
     y,m,d=map(int,s.split('-')); return f'{d} {MONTHS[m-1]} {y}'
 e=html.escape; j=''.join
 NAME,ROLE="صالح أحمد الشيخ","أخصائي اتصال وإعلام"
-BIO="بدأت محررًا في صحيفة الوطن من المدينة المنورة، وتعاونت مع قناة العربية في التغطية الميدانية والمقابلات. أكتب الخبر والتقرير والبيان الصحفي، وأعمل اليوم في إمداد ضمن مشروع الهيئة العامة للعقار."
+BIO="أخصائي اتصال وإعلام بخبرة صحفية وإدارية، في التحرير الصحفي، والرصد والتحليل الإعلامي، والتنسيق مع وسائل الإعلام."
 W="https://www.alwatan.com.sa/"
 ARCH=W+"author/%D8%B5%D8%A7%D9%84%D8%AD-%D8%A7%D9%84%D8%B4%D9%8A%D8%AE"
 LEAD=(207429,"2013-11-29",'"مخالفون" يحتلون مبنى أمام إدارة "وافدي المدينة"',"عمالة مخالفة لأنظمة الإقامة والعمل سكنت مبنى لم يكتمل أمام إدارة الوافدين في المدينة المنورة، تطالب بترحيلها، والجوازات تؤكد أن إجراءاتها مستمرة كل يوم.")
@@ -29,7 +29,7 @@ CONTACT=[("tel:+966544490544","الجوال","0544490544",'<path d="M5 4h4l2 5-2
 ("https://x.com/Salehmedia1","منصة إكس","@Salehmedia1",'<path d="M4 4h4.2L20 20h-4.2z"/><path d="M4.5 20l6.3-6.8M13.2 10.8 19.5 4"/>'),
 ("https://www.linkedin.com/in/saleh-alshaikh1","لينكدإن","saleh-alshaikh1",'<path stroke-width="2" d="M6 10v9M6 5.5v.1M11 19v-9M11 14a3.5 3.5 0 0 1 7 0v5"/>')]
 ICONS='<div class="social">'+j(f'<a href="{u}" aria-label="{n}">{svg(p)}</a>' for u,n,_,p in CONTACT)+'</div>'
-NAV=[("index.html","الرئيسية"),("works.html","الأعمال"),("articles.html","المقالات والتقارير"),("cv.html","السيرة والخبرات"),("contact.html","التواصل")]
+NAV=[("index.html","الرئيسية"),("works.html","الأعمال"),("articles.html","المقالات والتقارير"),("about.html","نبذة عني"),("contact.html","التواصل")]
 def page(path,title,body,desc,root=''):
     home=path=='index.html'; url="https://salehmedia1.com/"+('' if home else path)
     t=f'{NAME} | {ROLE}' if home else f'{title} | {NAME}'
@@ -80,7 +80,7 @@ CLIPS=[("extra",'"التجارة" تغلق "إكسترا المدينة" وحم�
 clips='<section class="clips"><h2>قصاصات من العدد الورقي</h2><div class="three">'+j(f'<a href="img/{i}.jpg"><img src="img/{i}.jpg" alt="{e(c)}، قصاصة من صحيفة الوطن" loading="lazy"><b>{e(c)}</b></a>' for i,c in CLIPS)+'</div></section>'
 latest=f'<section><h2>جديد المقالات</h2><div class="three">{plist(posts[:3])}</div></section>' if posts else ''
 cols=j(f'<section><h2>{k}</h2>{j(item(w) for w in [x for x in v if x[0]!=LEAD[0]][:3])}</section>' for k,v in WORKS.items())
-hero=f'''<div class="hero"><div class="wrap"><div class="who"><h1>{NAME}</h1><p class="role">{ROLE}، الرياض</p><p>{BIO}</p><a class="btn" href="works.html">الأعمال</a> <a class="btn line" href="cv.html">السيرة والخبرات</a></div>{photo}</div></div>
+hero=f'''<div class="hero"><div class="wrap"><div class="who"><h1>{NAME}</h1><p class="role">{ROLE}، الرياض</p><p>{BIO}</p><a class="btn" href="works.html">الأعمال</a> <a class="btn line" href="about.html">نبذة عني</a></div>{photo}</div></div>
 '''
 card=lambda s,w:f'<article class="card"><span>{s}</span><h3><a href="{W}article/{w[0]}">{e(w[2])}</a></h3><small>صحيفة الوطن، {day(w[1])}</small></article>'
 cards=j(card(k,w) for r in range(2) for k,v in WORKS.items() for w in [v[r]])
@@ -88,7 +88,11 @@ page('index.html',NAME,(hero,f'''<div class="front"><div>{latest}<section><h2>أ
 {clips}<script src="intro.js"></script>'''),f'الموقع الشخصي لـ{NAME}، {ROLE} في الرياض: أعمال صحفية ومقالات وخبرات.')
 page('works.html','الأعمال',f'<p class="deck">مختارات مما نُشر لي في صحيفة الوطن بين 2013 و2015.</p><div class="columns">{j(f"<section><h2>{k}</h2>{j(item(w) for w in v)}</section>" for k,v in WORKS.items())}</div><a class="btn" href="{ARCH}">الأرشيف الكامل في صحيفة الوطن: 233 مادة</a>',f'مختارات من أعمال {NAME} الصحفية.')
 page('articles.html','المقالات والتقارير',f'<div class="list">{plist(posts)}</div>' if posts else f'<p class="deck">هنا أنشر مقالاتي وتقاريري الجديدة. وحتى يصدر أولها، تجد ما كتبته سابقًا في <a href="works.html">صفحة الأعمال</a>.</p>',f'مقالات وتقارير {NAME}.')
-page('cv.html','السيرة والخبرات',f'''<p class="deck">{BIO}</p>
+STORY=["بدأت محررًا في صحيفة الوطن عام 2011، ونُشرت لي فيها 233 مادة بين خبر وتقرير، في المحليات والاقتصاد والثقافة. وفي 2015 تعاونت مع قناة العربية في التغطيات الميدانية والمقابلات التلفزيونية.",
+"ثم انتقلت من الصحافة إلى الاتصال المؤسسي: تدربت في إعلام شركة المياه الوطنية، وعملت أخصائيًا إعلاميًا في جمعية مكنون، أكتب بياناتها الصحفية وأنسّق مع شركائها الإعلاميين.",
+"ومنذ 2017 أعمل في إمداد (علم) على مشاريع حكومية: هيّاك في المطار، ثم أمانة منطقة الرياض، واليوم الهيئة العامة للعقار."]
+page('about.html','نبذة عني',f'''<div class="about"><div><p class="deck">{BIO}</p>{j(f"<p>{x}</p>" for x in STORY)}</div>{photo}</div>
 <section><h2>الخبرات</h2><ol class="jobs">{j(f'<li><div><h3>{t}</h3><p>{o}</p><small>{y}</small></div>{"<ul>"+j(f"<li>{b}</li>" for b in B)+"</ul>" if B else ""}</li>' for t,o,y,B in JOBS)}</ol></section>
-<div class="columns"><section><h2>المؤهل العلمي</h2><p>بكالوريوس اتصال وإعلام، جامعة طيبة. المعدل 4.25 من 5.</p></section><section><h2>المهارات</h2><ul class="lines">{j(f"<li>{s}</li>" for s in SKILLS)}</ul></section><section><h2>الدورات والشهادات</h2><ul class="lines">{j(f"<li>{s}</li>" for s in COURSES)}</ul></section></div>''',f'سيرة {NAME} وخبراته في الاتصال والإعلام.')
+<div class="columns"><section><h2>المؤهل العلمي</h2><p>بكالوريوس اتصال وإعلام، جامعة طيبة. المعدل 4.25 من 5.</p></section><section><h2>المهارات</h2><ul class="lines">{j(f"<li>{s}</li>" for s in SKILLS)}</ul></section><section><h2>الدورات والشهادات</h2><ul class="lines">{j(f"<li>{s}</li>" for s in COURSES)}</ul></section></div>
+<a class="btn" href="contact.html">تواصل معي</a>''',f'نبذة عن {NAME}: مسيرته وخبراته ومؤهلاته في الاتصال والإعلام.')
 page('contact.html','التواصل',f'<div class="contact">{j(f"""<a href="{u}">{svg(p)}<span><small>{n}</small><b dir="ltr">{v}</b></span></a>""" for u,n,v,p in CONTACT)}</div>',f'طرق التواصل مع {NAME}.')

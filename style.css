@@ -56,3 +56,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 .bit{position:absolute;top:0;will-change:transform}
 .clip{aspect-ratio:4/3;filter:drop-shadow(0 6px 8px rgb(0 0 0/.28))}.clip i{display:block;width:100%;height:100%;background:#fff no-repeat;background-size:210%}
 .bit.icon{aspect-ratio:1;display:grid;place-items:center;background:#fff;color:var(--g);border-radius:50%;box-shadow:0 5px 12px rgb(0 0 0/.25)}.icon svg{width:58%}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:clamp(24px,5vw,64px);align-items:start;margin-bottom:40px}
+.about p:not(.deck){max-width:66ch;margin:0 0 16px;font-size:18px}.about .deck{color:var(--g);font-weight:600;font-size:21px;margin-bottom:20px}.about .portrait{border:1px solid var(--hair)}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}.about .portrait{order:-1;width:180px}}
