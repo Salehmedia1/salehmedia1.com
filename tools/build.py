@@ -60,12 +60,13 @@ def page(path,title,body,desc,root=''):
 </head>
 <body>
 <div class="sheet">
-<header><div class="wrap bar"><a class="name" href="{root or './'}"><b>صالح أحمد</b> <i>الشيخ</i><small>{ROLE}</small></a><button class="menu" type="button" aria-expanded="false" aria-controls="menu"><span>القائمة</span><i aria-hidden="true"></i></button></div><nav id="menu" aria-label="صفحات الموقع"><div class="wrap">{nav}</div></nav></header><script src="{root}menu.js"></script>
+<header><div class="wrap bar"><a class="name" href="{root or './'}"><b>صالح أحمد</b> <i>الشيخ</i><small>{ROLE}</small></a><nav aria-label="صفحات الموقع">{nav}</nav></div></header>
 {hero}<main class="wrap">
 {head}{body}
 </main>
 <footer><div class="wrap"><span>{NAME}، الرياض</span>{ICONS}</div></footer>
 </div>
+<script src="{root}reveal.js"></script>
 </body>
 </html>
 ''')
