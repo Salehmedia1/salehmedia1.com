@@ -1,6 +1,6 @@
 """يبني صفحات الموقع. التشغيل من مجلد الموقع: python3 tools/build.py
 مقال جديد: ملف content/اسم-بالانجليزي.md أوله: العنوان، ثم التاريخ 2026-12-27، ثم الملخص، ثم سطر فارغ ثم الفقرات."""
-import glob, html, os
+import glob, hashlib, html, os, re
 from datetime import date
 MONTHS="يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر".split()
 def day(s):
@@ -43,7 +43,7 @@ def page(path,title,body,desc,root=''):
     nav=j(f'<a href="{root+f if f!="index.html" else (root or "./")}"{" aria-current=page" if f==path else ""}>{n}</a>' for f,n in NAV)
     head='' if home else f'<h1 class="title">{e(title)}</h1>'
     hero,body=body if isinstance(body,tuple) else ('',body)
-    open(path,'w',encoding='utf-8').write(f'''<!DOCTYPE html>
+    out=f'''<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -69,7 +69,10 @@ def page(path,title,body,desc,root=''):
 <script src="{root}reveal.js"></script>
 </body>
 </html>
-''')
+'''
+    # رقم نسخة لكل ملف حتى يصل التحديث للزائر فورًا
+    out=re.sub(r'(href|src)="((?:\.\./)?)([\w-]+\.(?:css|js))"',lambda m:f'{m[1]}="{m[2]}{m[3]}?v={hashlib.md5(open(m[3],"rb").read()).hexdigest()[:8]}"',out)
+    open(path,'w',encoding='utf-8').write(out)
 item=lambda w,tag='h3':f'<article><{tag}><a href="{W}article/{w[0]}">{e(w[2])}</a></{tag}><small>{day(w[1])}</small></article>'
 posts=[]
 for f in glob.glob('content/*.md'):
