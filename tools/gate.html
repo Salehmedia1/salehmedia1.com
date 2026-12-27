@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>صالح أحمد الشيخ</title>
+<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Site Arabic";font-weight:200 1000;font-display:swap;src:url({root}fonts/arabic.woff2) format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:#f3f3f2;color:#1d1d1d;font:17px/1.8 "Site Arabic",Tahoma,sans-serif}
+main{width:min(100%,380px);text-align:center;border-top:4px solid #eeb422;background:#fff;padding:34px 26px 30px}
+h1{margin:0;font-size:30px;line-height:1.5}p{margin:4px 0 22px;color:#5c5c5c}
+label{display:block;font-weight:600;margin-bottom:6px}
+input,button{width:100%;height:52px;border:2px solid #1d1d1d;border-radius:0;font:700 20px "Site Arabic",Tahoma,sans-serif}
+input{text-align:center;letter-spacing:5px;background:#fff;color:#1d1d1d}
+button{margin-top:12px;background:#1d1d1d;color:#fff;font-size:18px;cursor:pointer}button:hover{background:#eeb422;border-color:#eeb422;color:#1d1d1d}
+:focus-visible{outline:3px solid #eeb422;outline-offset:2px}
+#note{min-height:30px;margin:12px 0 0;color:#a3271b;font-weight:600}
+.wait main{visibility:hidden}
+</style>
+</head>
+<body>
+<main>
+<h1>صالح الشيخ</h1>
+<p>الموقع قيد التجهيز، ويُطلق قريبًا.</p>
+<form><label for="code">رمز الدخول</label><input id="code" type="password" inputmode="numeric" autocomplete="off" required><button>دخول</button></form>
+<div id="note" role="alert"></div>
+</main>
+<script>
+{
+  const salt = '{salt}', iv = '{iv}', data = '{data}';
+  const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const store = { get() { try { return localStorage.getItem('gate'); } catch { return null; } }, set(v) { try { localStorage.setItem('gate', v); } catch {} } };
+  const open = async raw => {
+    const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    const page = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(iv) }, key, bytes(data)));
+    if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', () => setTimeout(r)));
+    document.open(); document.write(page); document.close();
+  };
+  const saved = store.get();
+  if (saved) {
+    document.body.classList.add('wait');
+    open(bytes(saved)).catch(() => document.body.classList.remove('wait'));
+  }
+  document.querySelector('form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const note = document.getElementById('note'), box = document.getElementById('code');
+    note.textContent = '';
+    const code = box.value.trim().replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveBits']);
+    const raw = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(salt), iterations: 600000 }, base, 256));
+    try { await open(raw); store.set(btoa(String.fromCharCode(...raw))); }
+    catch { note.textContent = 'الرمز غير صحيح، حاول مرة ثانية.'; box.select(); }
+  });
+}
+</script>
+</body>
+</html>

@@ -122,3 +122,16 @@ page('about.html','نبذة عني',f'''<div class="about"><div><p class="deck">
 <div class="columns"><section><h2>المؤهل العلمي</h2><p>بكالوريوس اتصال وإعلام، جامعة طيبة. المعدل 4.25 من 5.</p></section><section><h2>المهارات</h2><ul class="lines">{j(f"<li>{s}</li>" for s in SKILLS)}</ul></section><section><h2>الدورات والشهادات</h2><ul class="lines">{j(f"<li>{s}</li>" for s in COURSES)}</ul></section></div>
 <a class="btn" href="contact.html">تواصل معي</a>''',f'نبذة عن {NAME}: مسيرته وخبراته ومؤهلاته في الاتصال والإعلام.')
 page('contact.html','التواصل',f'<div class="contact">{j(f"""<a href="{u}">{svg(p)}<span><small>{n}</small><b dir="ltr">{v}</b></span></a>""" for u,n,v,p in CONTACT)}</div>',f'طرق التواصل مع {NAME}.')
+
+# بوابة كلمة المرور قبل الإطلاق: GATE=الرمز python3 tools/build.py
+# للإطلاق الرسمي: python3 tools/build.py بدون GATE
+if os.environ.get('GATE'):
+    import base64
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    b64=lambda b:base64.b64encode(b).decode()
+    salt=os.urandom(16); key=hashlib.pbkdf2_hmac('sha256',os.environ['GATE'].encode(),salt,600000)
+    gate=open('tools/gate.html',encoding='utf-8').read()
+    for f in glob.glob('*.html')+glob.glob('articles/*.html'):
+        iv=os.urandom(12); data=AESGCM(key).encrypt(iv,open(f,'rb').read(),None)
+        root='../' if '/' in f else ''
+        open(f,'w',encoding='utf-8').write(gate.replace('{root}',root).replace('{salt}',b64(salt)).replace('{iv}',b64(iv)).replace('{data}',b64(data)))
