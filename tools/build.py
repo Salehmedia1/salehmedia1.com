@@ -106,12 +106,13 @@ def pic(w):
     return f'<a class="pic" href="{f"img/{n}.jpg" if n else f"{W}article/{w[0]}"}" tabindex="-1" aria-hidden="true"><img src="img/t/{w[0]}.jpg" alt="" width="400" height="400" loading="lazy"></a>'
 def card(sec,w):
     tag=f'<span>{sec}</span>' if sec else ''
-    return f'<article class="card"><div>{tag}<h3><a href="{W}article/{w[0]}">{e(w[2])}</a></h3><small>صحيفة الوطن، {day(w[1])}</small></div>{pic(w)}</article>'
+    n=len(w[2]); size='s1' if n<28 else 's2' if n<40 else 's3' if n<52 else 's4'  # العنوان القصير أكبر حتى يملأ نصفه
+    return f'<article class="card {size}{"" if pic(w) else " solo"}"><div>{tag}<h3><a href="{W}article/{w[0]}">{e(w[2])}</a></h3><small>صحيفة الوطن، {day(w[1])}</small></div>{pic(w)}</article>'
 cards=j(card(k,w) for k,w in TOP)
 tweets=j(f'<li><a href="https://x.com/Salehmedia1/status/{i}">{e(t)}</a><small>{day(d)}</small></li>' for i,d,t in TWEETS)
 page('index.html',NAME,(hero,f'''<div class="front"><div>{latest}<section><h2>أبرز الأعمال</h2><div class="cards">{cards}</div><a class="btn" href="works.html">كل الأعمال</a></section></div><aside>{live}<section class="tweets"><h2>آخر تغريداتي</h2><div class="feed" hidden></div><ul class="lines mine">{tweets}</ul><a class="btn" href="https://x.com/Salehmedia1">@Salehmedia1</a></section><script src="tweets.js"></script></aside></div>
 {clips}<script src="intro.js"></script>'''),f'الموقع الشخصي لـ{NAME}، {ROLE} في الرياض: أعمال صحفية ومقالات وخبرات.')
-page('works.html','الأعمال',f'<p class="deck">مختارات مما نُشر لي في صحيفة الوطن بين 2013 و2015.</p><section class="top"><h2>{POL}</h2><div class="cards">{j(card("",w) for w in WORKS[POL])}</div></section><div class="columns">{j(f"<section><h2>{k}</h2>{j(item(w) for w in v)}</section>" for k,v in list(WORKS.items())[1:])}</div><a class="btn" href="{ARCH}">الأرشيف الكامل في صحيفة الوطن: 233 مادة</a>',f'مختارات من أعمال {NAME} الصحفية.')
+page('works.html','الأعمال',f'<p class="deck">مختارات مما نُشر لي في صحيفة الوطن بين 2013 و2015.</p><section class="top"><h2>{POL}</h2><div class="cards">{j(card("",w) for w in sorted(WORKS[POL],key=lambda w:not pic(w)))}</div></section><div class="columns">{j(f"<section><h2>{k}</h2>{j(item(w) for w in v)}</section>" for k,v in list(WORKS.items())[1:])}</div><a class="btn" href="{ARCH}">الأرشيف الكامل في صحيفة الوطن: 233 مادة</a>',f'مختارات من أعمال {NAME} الصحفية.')
 page('articles.html','المقالات والتقارير',f'<div class="list">{plist(posts)}</div>' if posts else f'<p class="deck">هنا أنشر مقالاتي وتقاريري الجديدة. وحتى يصدر أولها، تجد ما كتبته سابقًا في <a href="works.html">صفحة الأعمال</a>.</p>',f'مقالات وتقارير {NAME}.')
 STORY=["بدأت محررًا في صحيفة الوطن عام 2011، ونُشرت لي فيها 233 مادة بين خبر وتقرير، في المحليات والاقتصاد والثقافة. وفي 2015 تعاونت مع قناة العربية في التغطيات الميدانية والمقابلات التلفزيونية.",
 "ثم انتقلت من الصحافة إلى الاتصال المؤسسي: تدربت في إعلام شركة المياه الوطنية، وعملت أخصائيًا إعلاميًا في جمعية مكنون، أكتب بياناتها الصحفية وأنسّق مع شركائها الإعلاميين.",
