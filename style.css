@@ -139,3 +139,16 @@ h2.line{border-color:transparent!important;background:linear-gradient(var(--y),v
 .cv.done{color:#1d1d1d}.cv.done b{transform:translateY(-46px)}.cv.done .arrow,.cv.done .tray{opacity:0;animation:none}.cv.done .tick{stroke-dashoffset:0}
 @media(max-width:860px){.bar{grid-template-columns:minmax(0,1fr) auto}.bar nav{grid-column:1/-1;order:3}.cv{height:42px;line-height:42px;font-size:14.5px}.cv span{height:42px;padding:0 12px}.cv i{width:40px}.cv.done b{transform:translateY(-42px)}}
 @media(prefers-reduced-motion:reduce){.cv .arrow{animation:none}}
+/* الصحف الورقية */
+.today{font-weight:700;border-bottom:3px solid var(--y);padding-bottom:8px;margin:0 0 22px}
+.papers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.papers a{display:flex;flex-direction:column;padding:14px 16px;border:1px solid var(--hair);background:#fff;text-decoration:none;box-shadow:5px 5px 0 var(--tint);transition:box-shadow .2s}
+.papers a:hover{box-shadow:5px 5px 0 var(--y);color:inherit}
+.papers b{font-size:34px;font-weight:800;line-height:1.5;text-align:center;border-block:2px solid var(--ink);margin:4px 0 12px}
+.papers i{height:78px;background:linear-gradient(var(--hair),var(--hair)) 100% 0/44% 100% no-repeat,repeating-linear-gradient(var(--hair) 0 3px,transparent 3px 11px) 0 0/50% 100% no-repeat}
+.papers span{margin-top:12px;font-weight:700}
+@media(max-width:860px){.papers{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.papers a{padding:10px 12px}.papers b{font-size:27px}}
+@media(min-width:861px){.bar{gap:0 14px}nav{flex-wrap:nowrap;font-size:clamp(12.5px,1.22vw,15.5px);white-space:nowrap}nav a{padding:9px clamp(4px,.6vw,9px)}}
+@media(min-width:861px) and (max-width:1100px){.cv span{display:none}}
+.papers b{white-space:nowrap}@media(min-width:861px){.papers{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:480px){.papers b{font-size:clamp(15px,5.1vw,23px);line-height:1.9}}
+@media(min-width:861px) and (max-width:1000px){.papers b{font-size:27px}}

@@ -38,7 +38,7 @@ CONTACT=[("tel:+966544490544","الجوال","0544490544",'<path d="M5 4h4l2 5-2
 ("https://x.com/Salehmedia1","منصة إكس","@Salehmedia1",'<path d="M4 4h4.2L20 20h-4.2z"/><path d="M4.5 20l6.3-6.8M13.2 10.8 19.5 4"/>'),
 ("https://www.linkedin.com/in/saleh-alshaikh1","لينكدإن","saleh-alshaikh1",'<path stroke-width="2" d="M6 10v9M6 5.5v.1M11 19v-9M11 14a3.5 3.5 0 0 1 7 0v5"/>')]
 ICONS='<div class="social">'+j(f'<a href="{u}" aria-label="{n}">{svg(p)}</a>' for u,n,_,p in CONTACT)+'</div>'
-NAV=[("index.html","الرئيسية"),("works.html","الأعمال"),("articles.html","المقالات والتقارير"),("about.html","نبذة عني"),("contact.html","التواصل")]
+NAV=[("index.html","الرئيسية"),("works.html","الأعمال"),("articles.html","المقالات والتقارير"),("papers.html","الصحف الورقية"),("about.html","نبذة عني"),("contact.html","التواصل")]
 def page(path,title,body,desc,root=''):
     home=path=='index.html'; url="https://salehmedia1.com/"+('' if home else path)
     t=f'{NAME} | {ROLE}' if home else f'{title} | {NAME}'
@@ -122,6 +122,11 @@ page('about.html','نبذة عني',f'''<div class="about"><div><p class="deck">
 <div class="columns"><section><h2>المؤهل العلمي</h2><p>بكالوريوس اتصال وإعلام، جامعة طيبة. المعدل 4.25 من 5.</p></section><section><h2>المهارات</h2><ul class="lines">{j(f"<li>{s}</li>" for s in SKILLS)}</ul></section><section><h2>الدورات والشهادات</h2><ul class="lines">{j(f"<li>{s}</li>" for s in COURSES)}</ul></section></div>
 <a class="btn" href="contact.html">تواصل معي</a>''',f'نبذة عن {NAME}: مسيرته وخبراته ومؤهلاته في الاتصال والإعلام.')
 page('contact.html','التواصل',f'<div class="contact">{j(f"""<a href="{u}">{svg(p)}<span><small>{n}</small><b dir="ltr">{v}</b></span></a>""" for u,n,v,p in CONTACT)}</div>',f'طرق التواصل مع {NAME}.')
+
+# الصحف الورقية: كل رابط يفتح صفحة أعداد الصحيفة
+# الشرق الأوسط: رقم العدد يزيد واحدًا كل يوم، والعدد 17561 صدر في 2026-12-27
+PAPERS=[("الشرق الأوسط","لندن","https://aawsat.com/files/pdf/issue17561/"),("عكاظ","جدة","https://www.okaz.com.sa/digital"),("الجزيرة","الرياض","https://www.al-jazirah.com/index.htm"),("الوطن","أبها","https://www.alwatan.com.sa/print"),("المدينة","جدة","https://www.al-madina.com/issue"),("اليوم","الدمام","https://www.pressreader.com/newspapers/n/alyaum/issues"),("مكة","مكة المكرمة","https://makkahnewspaper.com/archive"),("البلاد","جدة","https://albiladdaily.com/pdfs/"),("عرب نيوز","بالإنجليزية","https://www.pressreader.com/newspapers/n/arab-news/issues")]
+page('papers.html','الصحف الورقية','<p class="deck">أعداد الصحف السعودية كما تصدر على الورق. اختر الصحيفة ليفتح عددها.</p><p class="today" hidden></p><div class="papers">'+j(f'<a href="{u}" target="_blank" rel="noopener"><small>{c}</small><b>{n}</b><i aria-hidden="true"></i><span>تصفح العدد</span></a>' for n,c,u in PAPERS)+"""</div><script>(function(){var t=document.querySelector('.today');t.textContent=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Riyadh'}).format(new Date());t.hidden=false;var d=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),n=17561+Math.round((Date.parse(d)-Date.parse('2026-12-27'))/864e5);if(n>17561)document.querySelector('.papers a[href*="aawsat"]').href='https://aawsat.com/files/pdf/issue'+n+'/'})()</script>""",'أعداد الصحف السعودية الورقية اليومية في مكان واحد.')
 
 # واجهة ما قبل الإطلاق: GATE=الرمز python3 tools/build.py، والدخول من الرابط salehmedia1.com/#الرمز
 # للإطلاق الرسمي: python3 tools/build.py بدون GATE
