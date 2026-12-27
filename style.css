@@ -112,11 +112,11 @@ h2.rv{transform:translateX(90px)}
 h2.line{border-color:transparent!important;background:linear-gradient(var(--y),var(--y)) no-repeat 100% 100%/0 3px;transition:opacity .7s,transform 1s cubic-bezier(.16,1,.3,1),background-size 1.1s .35s cubic-bezier(.16,1,.3,1)}h2.line.in{background-size:100% 3px}
 /* القصاصات */
 .card{padding:0}.card>div{display:flex;flex-direction:column;flex:1;padding:16px}.card:first-child{padding:0}.card:first-child>div{padding:22px}
-.pic{display:block;overflow:hidden;background:#fff;border-bottom:1px solid var(--hair)}.pic img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .5s}.pic:hover img{transform:scale(1.05)}
-.card.has:first-child{flex-direction:row-reverse}.card.has:first-child .pic{flex:0 0 46%;border:0}.card.has:first-child .pic img{height:100%;aspect-ratio:auto;min-height:210px}
+.card,.row{flex-direction:row;align-items:flex-start;gap:12px}.row{display:flex}.row>div{flex:1}
+.card{padding:16px}.card:first-child{padding:20px 22px}.card>div,.card:first-child>div{padding:0;align-self:stretch}
+.pic{flex:none;width:76px;overflow:hidden}.pic img{display:block;width:100%;height:auto;transition:transform .4s}.pic:hover img{transform:scale(1.07)}
+.card:first-child .pic{width:128px}.row .pic{width:68px;margin-top:5px}
 .wall{columns:3;column-gap:20px;margin-top:20px}
 .clips .wall a{break-inside:avoid;margin-bottom:20px}.clips .wall img{aspect-ratio:auto;height:auto}.clips .wall b{padding-bottom:0;font-size:16px}.clips .wall small{padding:0 14px;font-size:13.5px}.clips .wall a::after{content:"";height:12px}
-@media(max-width:860px){.wall{columns:2;column-gap:12px}.clips .wall a{margin-bottom:12px}.clips .wall b{font-size:14.5px;padding:9px 10px 0}.clips .wall small{padding:0 10px}.card.has:first-child{flex-direction:column}.card.has:first-child .pic img{height:auto;aspect-ratio:16/10;min-height:0}}
-.pic img{object-position:100% 0}
-.card.has:first-child .pic{flex-basis:54%;background:#fff}
-@media(min-width:861px){.card.has:first-child .pic img{height:100%;min-height:0;object-fit:contain;object-position:50% 50%}.card.has:first-child h3{font-size:clamp(20px,2.1vw,25px)}.card.has:first-child>div{padding:18px}}
+@media(max-width:860px){.wall{columns:2;column-gap:12px}.clips .wall a{margin-bottom:12px}.clips .wall b{font-size:14.5px;padding:9px 10px 0}.clips .wall small{padding:0 10px}.card:first-child .pic{width:104px}}
+@media(min-width:861px){.card:not(:first-child){flex-direction:column-reverse;align-items:stretch}.card:not(:first-child) .pic{align-self:flex-start}}

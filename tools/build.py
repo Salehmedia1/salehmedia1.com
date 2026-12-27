@@ -18,8 +18,8 @@ WORKS={
 "ثقافة":[(219500,"2014-03-10",'باحث يتهم "أمانة المدينة" بإزالة أجزاء من جبل الرماة'),(226974,"2014-05-21",'"القيف".. أحدث حرف في "العربية"'),(277724,"2015-10-22","ناقد يثير الجدل بنفيه ثوابت الشعر الجاهلي"),(277887,"2015-10-24","فيلم سعودي: اكتشفنا أميركا قبل كولمبس"),(283877,"2015-12-16","الشنطي: الجامعات فشلت في التقاط مشروع التعريب")]}
 POL,CASES=list(WORKS)[:2]
 TOP=[(k,w) for i in (259273,250929,280368,216066,256962,260381,241786,244952) for k,v in WORKS.items() for w in v if w[0]==i]
-# قصاصة الخبر إن وجدت
-CLIP={259273:"tehran",280368:"paris",216066:"fire",256962:"aramco"}
+# قصاصة الخبر إن وجدت، والصور المصغرة في img/t برقم الخبر
+CLIP={259273:"tehran",280368:"paris",216066:"fire",256962:"aramco",244797:"extra"}
 # آخر التغريدات: الأحدث أولًا
 TWEETS=[("2136158261821034657","2026-12-24","السجل العقاري يقدّم حلولًا مبتكرة ترتقي بتجربة قطاع الأعمال العقارية. #سجل_عقارك_الآن"),
 ("2136158078303375635","2026-12-24","تذكير مهم من السجل العقاري: مراجعة تفاصيل الطلب والتحقق من صحة البيانات قبل التقديم يختصر الوقت ويجعل التجربة أوضح. #سجل_عقارك_الآن"),
@@ -75,7 +75,7 @@ def page(path,title,body,desc,root=''):
     # رقم نسخة لكل ملف حتى يصل التحديث للزائر فورًا
     out=re.sub(r'(href|src)="((?:\.\./)?)([\w-]+\.(?:css|js))"',lambda m:f'{m[1]}="{m[2]}{m[3]}?v={hashlib.md5(open(m[3],"rb").read()).hexdigest()[:8]}"',out)
     open(path,'w',encoding='utf-8').write(out)
-item=lambda w,tag='h3':f'<article><{tag}><a href="{W}article/{w[0]}">{e(w[2])}</a></{tag}><small>{day(w[1])}</small></article>'
+item=lambda w:f'<article class="row"><div><h3><a href="{W}article/{w[0]}">{e(w[2])}</a></h3><small>{day(w[1])}</small></div>{pic(w)}</article>'
 posts=[]
 for f in glob.glob('content/*.md'):
     if os.path.basename(f).startswith('_'): continue
@@ -100,12 +100,14 @@ hot=BIO.replace('التحرير الصحفي','<a href="works.html">التحري
 tick='<section class="ticker" aria-label="آخر الأخبار من سبق" hidden><div class="wrap"><b>آخر الأخبار</b><div class="run"><ul></ul></div><button type="button" aria-label="إيقاف الشريط">❚❚</button></div></section><script src="ticker.js"></script>'
 hero=tick+f'''<div class="hero"><div class="wrap"><div class="who"><h1>صالح الشيخ</h1><p class="say">{hot}</p>{ICONS}<a class="next" href="about.html">نبذة عني</a></div><img class="face" src="img/hero.jpg" alt="صورة {NAME}" width="1080" height="1080"></div></div>
 '''
-def card(sec,w,pic=False):
-    n=CLIP.get(w[0]) if pic else None
-    img=f'<a class="pic" href="img/{n}.jpg"><img src="img/{n}.jpg" alt="قصاصة الخبر من العدد الورقي" loading="lazy"></a>' if n else ''
+def pic(w):
+    if not os.path.exists(f'img/t/{w[0]}.jpg'): return ''
+    n=CLIP.get(w[0])
+    return f'<a class="pic" href="{f"img/{n}.jpg" if n else f"{W}article/{w[0]}"}" tabindex="-1" aria-hidden="true"><img src="img/t/{w[0]}.jpg" alt="" width="230" height="200" loading="lazy"></a>'
+def card(sec,w):
     tag=f'<span>{sec}</span>' if sec else ''
-    return f'<article class="card{" has" if n else ""}">{img}<div>{tag}<h3><a href="{W}article/{w[0]}">{e(w[2])}</a></h3><small>صحيفة الوطن، {day(w[1])}</small></div></article>'
-cards=j(card(k,w,True) for k,w in TOP)
+    return f'<article class="card"><div>{tag}<h3><a href="{W}article/{w[0]}">{e(w[2])}</a></h3><small>صحيفة الوطن، {day(w[1])}</small></div>{pic(w)}</article>'
+cards=j(card(k,w) for k,w in TOP)
 tweets=j(f'<li><a href="https://x.com/Salehmedia1/status/{i}">{e(t)}</a><small>{day(d)}</small></li>' for i,d,t in TWEETS)
 page('index.html',NAME,(hero,f'''<div class="front"><div>{latest}<section><h2>أبرز الأعمال</h2><div class="cards">{cards}</div><a class="btn" href="works.html">كل الأعمال</a></section></div><aside>{live}<section class="tweets"><h2>آخر تغريداتي</h2><div class="feed" hidden></div><ul class="lines mine">{tweets}</ul><a class="btn" href="https://x.com/Salehmedia1">@Salehmedia1</a></section><script src="tweets.js"></script></aside></div>
 {clips}<script src="intro.js"></script>'''),f'الموقع الشخصي لـ{NAME}، {ROLE} في الرياض: أعمال صحفية ومقالات وخبرات.')
