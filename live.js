@@ -2,7 +2,7 @@
 {
   const radio = document.querySelector('.radio audio');
   const stopTv = () => document.querySelectorAll('.tv iframe').forEach(f => {
-    f.previousElementSibling.previousElementSibling.setAttribute('aria-expanded', 'false');
+    f.previousElementSibling.setAttribute('aria-expanded', 'false');
     f.remove();
   });
   document.querySelectorAll('.tv button').forEach(b => {
