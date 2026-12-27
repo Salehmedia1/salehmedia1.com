@@ -1,4 +1,4 @@
-name: تجربة جلب العناوين
+name: تجربة خلاصة سبق
 on:
   push:
     branches: [news-test]
@@ -9,12 +9,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
       - run: |
-          mkdir out
-          python3 tools/news.py out/news.json > out/log.txt 2>&1 || true
-          tail -3 out/log.txt
-          cd out && git init -q -b news && git add -A
+          mkdir out && cd out
+          curl -sS -D head.txt -o feed.json -A 'salehmedia1.com headline ticker' -H 'Origin: https://salehmedia1.com' 'https://sabq.org/api/rss/articles.json?limit=20' || true
+          grep -vi '^set-cookie' head.txt > h.txt; rm head.txt
+          git init -q -b news && git add -A
           git -c user.name=news -c user.email=news@users.noreply.github.com commit -qm "نتيجة التجربة"
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" news
         env:
