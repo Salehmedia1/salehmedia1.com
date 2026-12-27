@@ -1,6 +1,6 @@
-// آخر التغريدات عبر أداة إكس الرسمية. إكس قد لا يعرضها لغير المسجلين، وعندها يبقى زر المتابعة وحده
+// آخر التغريدات عبر أداة إكس الرسمية. إكس لا يعرضها لغير المسجلين فيه، وعندها تبقى التغريدات المكتوبة في الصفحة
 {
-  const box = document.querySelector('.feed'), note = document.querySelector('.tweets p');
+  const box = document.querySelector('.feed'), note = document.querySelector('.mine');
   const load = () => {
     const s = document.createElement('script');
     s.src = 'https://platform.twitter.com/widgets.js';
