@@ -50,3 +50,7 @@ footer{background:var(--g2);color:#fff;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-top:16px;padding-bottom:16px}
 .social{display:flex;gap:4px}.social a{display:flex;align-items:center;justify-content:center;width:44px;height:44px}.social a:hover{background:#fff}
 @media(max-width:860px){body{font-size:16px}nav{font-size:15px}nav a{padding:7px 8px}.hero .wrap,.front,.columns,.three,.jobs>li{grid-template-columns:minmax(0,1fr)}.hero .portrait{order:-1;width:200px}.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}}
+.intro{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:50}
+.bit{position:absolute;top:0;will-change:transform}
+.clip{aspect-ratio:4/3;filter:drop-shadow(0 6px 8px rgb(0 0 0/.28))}.clip i{display:block;width:100%;height:100%;background:#fff no-repeat;background-size:210%}
+.bit.icon{aspect-ratio:1;display:grid;place-items:center;background:#fff;color:var(--g);border-radius:50%;box-shadow:0 5px 12px rgb(0 0 0/.25)}.icon svg{width:58%}
