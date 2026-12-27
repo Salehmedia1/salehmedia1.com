@@ -86,7 +86,7 @@ hero=tick+f'''<div class="hero"><div class="wrap"><div class="who"><h1>صالح 
 '''
 card=lambda s,w:f'<article class="card"><span>{s}</span><h3><a href="{W}article/{w[0]}">{e(w[2])}</a></h3><small>صحيفة الوطن، {day(w[1])}</small></article>'
 cards=j(card(k,w) for r in range(2) for k,v in WORKS.items() for w in [v[r]])
-page('index.html',NAME,(hero,f'''<div class="front"><div>{latest}<section><h2>أعمال مختارة</h2><div class="cards">{cards}</div><a class="btn" href="works.html">كل الأعمال</a></section></div><aside>{live}</aside></div>
+page('index.html',NAME,(hero,f'''<div class="front"><div>{latest}<section><h2>أعمال مختارة</h2><div class="cards">{cards}</div><a class="btn" href="works.html">كل الأعمال</a></section></div><aside>{live}<section class="tweets"><h2>آخر تغريداتي</h2><div class="feed" hidden></div><p>تابع جديد ما أكتبه على إكس.</p><a class="btn" href="https://x.com/Salehmedia1">@Salehmedia1</a></section><script src="tweets.js"></script></aside></div>
 {clips}<script src="intro.js"></script>'''),f'الموقع الشخصي لـ{NAME}، {ROLE} في الرياض: أعمال صحفية ومقالات وخبرات.')
 page('works.html','الأعمال',f'<p class="deck">مختارات مما نُشر لي في صحيفة الوطن بين 2013 و2015.</p><div class="columns">{j(f"<section><h2>{k}</h2>{j(item(w) for w in v)}</section>" for k,v in WORKS.items())}</div><a class="btn" href="{ARCH}">الأرشيف الكامل في صحيفة الوطن: 233 مادة</a>',f'مختارات من أعمال {NAME} الصحفية.')
 page('articles.html','المقالات والتقارير',f'<div class="list">{plist(posts)}</div>' if posts else f'<p class="deck">هنا أنشر مقالاتي وتقاريري الجديدة. وحتى يصدر أولها، تجد ما كتبته سابقًا في <a href="works.html">صفحة الأعمال</a>.</p>',f'مقالات وتقارير {NAME}.')

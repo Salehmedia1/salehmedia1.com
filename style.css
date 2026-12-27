@@ -95,3 +95,5 @@ nav a:hover,nav [aria-current],.card,.columns h2,main>section h2{border-color:va
 .name{font-size:17px;font-weight:600;line-height:1.5}.name b{font-weight:600}.name small{font-size:13px;line-height:1.4}
 nav{justify-content:center;font-size:17px}
 @media(max-width:860px){.bar{grid-template-columns:minmax(0,1fr)}.name{font-size:16px}nav{font-size:15px;margin-top:6px}nav a{padding:7px 7px}}
+.tweets{margin-top:26px;border-top:3px solid var(--y);padding-top:14px}.tweets p{margin:4px 0 0}.tweets .btn{margin-top:14px;direction:ltr}
+.feed{max-height:460px;overflow:auto}.feed.wait{height:0;overflow:hidden}.feed[hidden]{display:none}
