@@ -100,7 +100,7 @@ clips='<section class="clips"><h2>قصاصات من العدد الورقي</h2>
 # كاميرا صالح: الصور في img/p، والأحدث إضافة أولًا. أول 4 تتحرك في الرئيسية (camera.js) والباقي في صفحة photos.html
 PHOTOS=["8900","8735","7963","8048","8824","9000","9926","5436","5682","9214","9413","8898","3056","2957","3267","9176","9226"]
 shots=lambda P:'<div class="photos">'+j(f'<a href="img/p/{i}.jpg"><img src="img/p/{i}.jpg" alt="من تصوير {NAME}" width="{size("p/"+i)[0]}" height="{size("p/"+i)[1]}" loading="lazy"></a>' for i in P)+'</div>'
-camera=f'<section class="camera"><h2>كاميرا صالح</h2>{shots(PHOTOS[:4])}<div class="more"><a class="btn" href="photos.html">المزيد</a><button type="button" hidden></button></div></section><script src="camera.js"></script>'
+camera=f'<section class="camera"><h2>كاميرا صالح</h2>{shots(PHOTOS[:4])}<div class="more"><a class="next" href="photos.html">المزيد</a><button type="button" hidden></button></div></section><script src="camera.js"></script>'
 latest=f'<section><h2>جديد المقالات</h2><div class="three">{plist(posts[:3])}</div></section>' if posts else ''
 hot=BIO.replace('التحرير الصحفي','<a href="works.html">التحرير الصحفي</a>').replace('الرصد والتحليل الإعلامي','<a href="about.html">الرصد والتحليل الإعلامي</a>')
 tick='<section class="ticker" aria-label="آخر الأخبار من سبق" hidden><div class="wrap"><b>آخر الأخبار</b><div class="run"><ul></ul></div><button type="button" aria-label="إيقاف الشريط">❚❚</button></div></section><script src="ticker.js"></script>'
