@@ -111,7 +111,7 @@ for d,slug,t,s,text in posts:
 plist=lambda P:j(f'<article>{f"<a href=\"articles/{g}.html\" tabindex=\"-1\" aria-hidden=\"true\"><img class=\"thumb\" src=\"{apic(g)}\" alt=\"\" loading=\"lazy\"></a>" if apic(g) else ""}<h3><a href="articles/{g}.html">{e(t)}</a></h3><small>{day(d)}</small><p>{e(s)}</p></article>' for d,g,t,s,_ in P)
 photo=f'<img class="portrait" src="photo.jpg" alt="صورة {NAME}">' if os.path.exists('photo.jpg') else ''
 TV=[("قناة العربية","UCahpxixMCwoANAftn6IxkTg"),("قناة الإخبارية","UCV01ajGl6nt09h40iDoHDNg")]
-live='<section class="live"><h2>بث مباشر</h2>'+j(f'<div class="tv"><button type="button" data-ch="{c}"><span aria-hidden="true">&#9654;</span> {n}</button></div>' for n,c in TV)+'<div class="radio"><b>إذاعة مونت كارلو الدولية</b><audio controls preload="none" src="https://montecarlodoualiya128k.ice.infomaniak.ch/mc-doualiya.mp3"></audio></div></section><script src="live.js"></script>'
+live='<section class="live"><h2>بث مباشر</h2>'+j(f'<div class="tv"><button type="button" data-ch="{c}"><span aria-hidden="true">&#9654;</span> {n}</button></div>' for n,c in TV)+'<div class="radio"><a href="https://now.asharq.com/live/radio/" target="_blank" rel="noopener"><span aria-hidden="true">&#9654;</span> إذاعة الشرق<small>راديو الشرق مع بلومبرغ</small></a></div></section><script src="live.js"></script>'
 def size(i):
     d=open(f'img/{i}.jpg','rb').read(); k=2
     while d[k+1] not in (0xC0,0xC1,0xC2): k+=2+int.from_bytes(d[k+2:k+4],'big')
