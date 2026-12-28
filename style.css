@@ -211,3 +211,5 @@ nav i{display:none;font-style:normal}
 @keyframes ray{0%,45%{opacity:0;transform:scale(.1)}50%{opacity:1;transform:scale(1.5)}74%,100%{opacity:0;transform:scale(1.9)}}
 @keyframes pop{0%,46%{opacity:0}51%{opacity:.85}76%,100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.snap{display:none}}@media print{.snap{display:none}}
+/* عناوين أقسام الرئيسية روابط لصفحاتها */
+main h2>a:not(.xme){text-decoration:none}
