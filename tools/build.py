@@ -46,10 +46,12 @@ GAL='<link rel="stylesheet" href="photoswipe/photoswipe.css"><script type="modul
 # عدّاد الزوار GoatCounter: يكتب هنا رمز الحساب، وإن كان فارغًا لا يضاف شيء للصفحات
 GOAT="salehmedia1"
 SHARE=f'https://salehmedia1.com/share.jpg?v={hashlib.md5(open("share.jpg","rb").read()).hexdigest()[:8]}'
+# أسماء مختصرة تظهر في القائمة المصغّرة على الجوال فقط
+SHORT={"المقالات والتقارير":"المقالات","الصحف الورقية":"الصحف","كاميرا صالح":"الكاميرا","نبذة عني":"النبذة"}
 def page(path,title,body,desc,root=''):
     home=path=='index.html'; url="https://salehmedia1.com/"+('' if home else path)
     t=f'{NAME} | {ROLE}' if home else f'{title} | {NAME}'
-    nav=j(f'<a href="{root+f if f!="index.html" else (root or "./")}"{" aria-current=page" if f==path else ""}>{n}</a>' for f,n in NAV)
+    nav=j(f'<a href="{root+f if f!="index.html" else (root or "./")}"{" aria-current=page" if f==path else ""}>{f'<span>{n}</span><i aria-hidden="true">{SHORT[n]}</i>' if n in SHORT else n}</a>' for f,n in NAV)
     head='' if home else f'<h1 class="title">{e(title)}{dict([("photos.html",CAM),("clips.html",NEWS)]).get(path,"")}</h1>'
     hero,body=body if isinstance(body,tuple) else ('',body)
     out=f'''<!DOCTYPE html>
@@ -114,7 +116,14 @@ cuts=lambda C,x='':f'<div class="photos wall{x}">'+j(f'<a href="img/{i}.jpg"{" c
 clips=f'<section class="camera"><h2>قصاصات من العدد الورقي{NEWS}</h2>{cuts(CLIPS[:6])}<div class="more"><a class="next" href="clips.html">المزيد</a><button type="button" hidden></button></div></section><script src="camera.js"></script>{GAL}'
 # كاميرا صالح: الصور في img/p، والأحدث إضافة أولًا. أول 4 تظهر في الرئيسية (الحركة في camera.js) والباقي في صفحة photos.html
 PHOTOS=["8824","9214","5436","3056","8900","9226","7963","8048","9926","5682","9413","8898","2957","3267","9176"]
-shots=lambda P:'<div class="photos">'+j(f'<a href="img/p/{i}.jpg"><img src="img/p/{i}.jpg" alt="من تصوير {NAME}" width="{size("p/"+i)[0]}" height="{size("p/"+i)[1]}" loading="lazy"></a>' for i in P)+'</div>'
+# نسخ مصغّرة للعرض في img/p/s تُولَّد تلقائيًا (تحتاج مكتبة Pillow)، والأصل يفتح عند الضغط
+os.makedirs('img/p/s',exist_ok=True)
+for i in PHOTOS:
+    for w in (560,1120):
+        if not os.path.exists(f'img/p/s/{i}-{w}.jpg'):
+            from PIL import Image, ImageOps
+            m=ImageOps.exif_transpose(Image.open(f'img/p/{i}.jpg')).convert('RGB'); m.resize((w,round(m.height*w/m.width)),Image.LANCZOS).save(f'img/p/s/{i}-{w}.jpg',quality=80,optimize=True,progressive=True)
+shots=lambda P:'<div class="photos">'+j(f'<a href="img/p/{i}.jpg"><img src="img/p/s/{i}-560.jpg" srcset="img/p/s/{i}-560.jpg 560w, img/p/s/{i}-1120.jpg 1120w" sizes="(max-width:1180px) 48vw, 550px" alt="من تصوير {NAME}" width="{size("p/"+i)[0]}" height="{size("p/"+i)[1]}" loading="lazy"></a>' for i in P)+'</div>'
 camera=f'<section class="camera"><h2>كاميرا صالح{CAM}</h2>{shots(PHOTOS[:4])}<div class="more"><a class="next" href="photos.html">المزيد</a><button type="button" hidden></button></div></section>'
 latest=f'<section><h2>جديد المقالات</h2><div class="three">{plist(posts[:3])}</div></section>' if posts else ''
 hot=BIO.replace('التحرير الصحفي','<a href="works.html">التحرير الصحفي</a>').replace('الرصد والتحليل الإعلامي','<a href="about.html">الرصد والتحليل الإعلامي</a>')
@@ -128,7 +137,7 @@ def pic(w):
 def card(sec,w):
     tag=f'<span>{sec}</span>' if sec else ''
     n=len(w[2]); size='s1' if n<28 else 's2' if n<40 else 's3' if n<52 else 's4'  # العنوان القصير أكبر حتى يملأ نصفه
-    return f'<article class="card {size}{"" if pic(w) else " solo"}"><div>{tag}<h3><a href="{W}article/{w[0]}">{e(w[2])}</a></h3><small>صحيفة الوطن، {day(w[1])}</small></div>{pic(w)}</article>'
+    return f'<article class="card {size}{"" if pic(w) else " solo"}"><div>{tag}<h3><a href="{W}article/{w[0]}">{e(w[2])}</a></h3><small>صحيفة الوطن<time>{day(w[1])}</time></small></div>{pic(w)}</article>'
 cards=j(card(k,w) for k,w in TOP)
 tweets=j(f'<li><a href="https://x.com/Salehmedia1/status/{i}">{e(t)}</a><small>{day(d)}</small></li>' for i,d,t in TWEETS)
 page('index.html',NAME,(hero,f'''<div class="front"><div>{latest}<section><h2>أبرز الأعمال</h2><div class="cards">{cards}</div><a class="btn" href="works.html">كل الأعمال</a></section></div><aside>{live}<section class="tweets"><h2>آخر تغريداتي</h2><div class="feed" hidden></div><ul class="lines mine">{tweets}</ul><a class="btn" href="https://x.com/Salehmedia1">@Salehmedia1</a></section><script src="tweets.js"></script></aside></div>

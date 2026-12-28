@@ -181,3 +181,16 @@ h2.line{border-color:transparent!important;background:linear-gradient(var(--y),v
 @media(max-width:860px){.wall b{font-size:14.5px;padding:9px 10px}}
 /* القصاصة العريضة تظهر كاملة حتى لا ينقص عنوانها */
 .wall .wide img{object-fit:contain;background:#fff}
+/* مع النزول: يبقى من الهيدر قائمة الأقسام فقط، ثابتة ومصغّرة وخلفيتها شفافة 50% */
+header.mini{position:fixed;top:0;right:0;left:0;z-index:40;background:rgb(255 255 255/.5);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);animation:mini .25s ease-out}
+nav i{display:none;font-style:normal}
+.mini .name,.mini .cv{display:none}.mini .bar{display:block;padding-top:5px;padding-bottom:5px}.mini nav{flex-wrap:nowrap;justify-content:center;gap:0;margin:0;font-size:13.5px;line-height:1.7;white-space:nowrap}
+.mini nav a{padding:3px 14px;border:1px solid rgb(0 0 0/.55);color:#111;text-align:center}.mini nav a+a{border-inline-start:0}.mini nav :is(a:hover,[aria-current]){box-shadow:inset 0 -3px var(--y)}
+@media(max-width:860px){.mini .bar{padding-inline:6px}.mini nav{max-width:560px;margin:0 auto;font-size:clamp(10.5px,3.2vw,14px)}.mini nav a{flex:1 1 auto;padding:6px 2px}.mini nav i{display:inline}.mini nav span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@keyframes mini{from{transform:translateY(-100%)}}@media(prefers-reduced-motion:reduce){header.mini{animation:none}}@media print{header.mini{position:static}}
+/* كلمات الرئيسية: خط أصفر عريض تحت كلام أسود حتى تُقرأ بوضوح */
+.say a{color:#1d1d1d;background:linear-gradient(var(--y),var(--y)) 0 92%/100% .3em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}.say a:hover{color:#1d1d1d;text-decoration:none;background-size:100% .5em}
+/* الفوتر أسفل الشاشة دائمًا */
+.sheet{min-height:100vh;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column}.sheet>main{flex:1 0 auto;width:100%}
+.card time{display:block;white-space:nowrap}
+@media(min-width:680px){.contact{grid-template-columns:repeat(2,minmax(0,1fr))}}

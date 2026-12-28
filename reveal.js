@@ -19,3 +19,18 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 document.querySelector('.cv')?.addEventListener('click', e => {
   const b = e.currentTarget; b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 2600);
 });
+// قائمة الأقسام: بعد تجاوز الهيدر تثبت أعلى الشاشة مصغّرة، ومكان الهيدر يبقى محجوزًا حتى لا تقفز الصفحة
+{
+  const head = document.querySelector('header'), sheet = head.parentElement;
+  let tall = head.offsetHeight;
+  const check = () => {
+    const on = scrollY > tall - 34;
+    if (on === head.classList.contains('mini')) return;
+    if (on) tall = head.offsetHeight;
+    sheet.style.paddingTop = on ? tall + 'px' : '';
+    head.classList.toggle('mini', on);
+  };
+  addEventListener('scroll', check, { passive: true });
+  addEventListener('resize', () => { head.classList.remove('mini'); sheet.style.paddingTop = ''; tall = head.offsetHeight; check(); });
+  check();
+}
