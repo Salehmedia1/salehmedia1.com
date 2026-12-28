@@ -141,7 +141,7 @@ hero=now+tick+f'''<div class="hero"><div class="wrap"><div class="who"><h1>صا�
 '''
 def pic(w):
     if not os.path.exists(f'img/t/{w[0]}.jpg'): return ''
-    return f'<a class="pic" href="{W}article/{w[0]}" tabindex="-1" aria-hidden="true"><img src="img/t/{w[0]}.jpg" alt="" width="400" height="400" loading="lazy"></a>'
+    return f'<a class="pic" href="{W}article/{w[0]}" tabindex="-1" aria-hidden="true"><img src="img/t/{w[0]}.jpg?v={hashlib.md5(open(f"img/t/{w[0]}.jpg","rb").read()).hexdigest()[:6]}" alt="" width="400" height="400" loading="lazy"></a>'
 def card(sec,w):
     tag=f'<span>{sec}</span>' if sec else ''
     n=len(w[2]); size='s1' if n<28 else 's2' if n<40 else 's3' if n<52 else 's4'  # العنوان القصير أكبر حتى يملأ نصفه
