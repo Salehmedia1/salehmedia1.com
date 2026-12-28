@@ -94,6 +94,8 @@ def page(path,title,body,desc,root='',img=''):
 '''
     # رقم نسخة لكل ملف حتى يصل التحديث للزائر فورًا
     out=re.sub(r'(href|src)="((?:\.\./)?)([\w-]+\.(?:css|js))"',lambda m:f'{m[1]}="{m[2]}{m[3]}?v={hashlib.md5(open(m[3],"rb").read()).hexdigest()[:8]}"',out)
+    # إكس ولينكدإن في نافذة جديدة
+    out=re.sub(r'(<a [^>]*href="https://(?:x\.com|www\.linkedin\.com)/[^"]*")(?![^>]*target=)',r'\1 target="_blank" rel="noopener"',out)
     open(path,'w',encoding='utf-8').write(out)
 item=lambda w:f'<article class="row"><div><h3><a href="{W}article/{w[0]}">{e(w[2])}</a></h3><small>{day(w[1])}</small></div>{pic(w)}</article>'
 posts=[]
@@ -111,7 +113,9 @@ for d,slug,t,s,text in posts:
 plist=lambda P:j(f'<article>{f"<a href=\"articles/{g}.html\" tabindex=\"-1\" aria-hidden=\"true\"><img class=\"thumb\" src=\"{apic(g)}\" alt=\"\" loading=\"lazy\"></a>" if apic(g) else ""}<h3><a href="articles/{g}.html">{e(t)}</a></h3><small>{day(d)}</small><p>{e(s)}</p></article>' for d,g,t,s,_ in P)
 photo=f'<img class="portrait" src="photo.jpg" alt="صورة {NAME}">' if os.path.exists('photo.jpg') else ''
 TV=[("قناة العربية","UCahpxixMCwoANAftn6IxkTg"),("قناة الإخبارية","UCV01ajGl6nt09h40iDoHDNg")]
-live='<section class="live"><h2>بث مباشر</h2>'+j(f'<div class="tv"><button type="button" data-ch="{c}"><span aria-hidden="true">&#9654;</span> {n}</button></div>' for n,c in TV)+'<div class="tv sba"><button type="button" data-src="https://radioplus.sba.sa/live/2"><span aria-hidden="true">&#9654;</span> إذاعة الرياض</button></div></section><script src="live.js"></script>'
+# كل بث يفتح في نافذة جديدة
+LIVE=[(n,f'https://www.youtube.com/channel/{c}/live') for n,c in TV]+[("إذاعة الرياض","https://radioplus.sba.sa/live/2")]
+live='<section class="live"><h2>بث مباشر</h2>'+j(f'<div class="tv"><a href="{u}" target="_blank" rel="noopener"><span aria-hidden="true">&#9654;</span> {n}</a></div>' for n,u in LIVE)+'</section>'
 def size(i):
     d=open(f'img/{i}.jpg','rb').read(); k=2
     while d[k+1] not in (0xC0,0xC1,0xC2): k+=2+int.from_bytes(d[k+2:k+4],'big')

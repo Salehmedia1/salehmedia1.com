@@ -41,9 +41,8 @@ main>section{margin-bottom:40px}.lines li{padding:9px 0;border-bottom:1px solid 
 .contact svg{flex:none;color:var(--g)}.contact b{display:block;font-size:18px;font-weight:600;text-align:right;overflow-wrap:anywhere}
 .read{max-width:68ch}.read p{font-size:19px;line-height:2}
 .tv{border-bottom:1px solid var(--hair)}
-.tv button{width:100%;min-height:50px;padding:0;border:0;background:none;color:inherit;font:600 16px "Site Arabic",Tahoma,sans-serif;text-align:start;cursor:pointer}
-.tv button:hover{color:var(--g)}.tv button span{display:inline-block;color:var(--g);font-size:13px;margin-inline-end:6px;transform:scaleX(-1)}
-.tv iframe{display:block;width:100%;aspect-ratio:16/9;border:0;margin-bottom:12px}
+.tv a{display:block;min-height:50px;line-height:50px;color:inherit;font-weight:600;font-size:16px;text-decoration:none}
+.tv a:hover{color:var(--g)}.tv a span{display:inline-block;color:var(--g);font-size:13px;margin-inline-end:6px;transform:scaleX(-1)}
 .radio{padding-top:12px}.radio b{display:block;font-weight:600;font-size:16px;margin-bottom:6px}.radio audio{display:block;width:100%;height:44px}
 footer{background:var(--g2);color:#fff;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-top:16px;padding-bottom:16px}
@@ -72,7 +71,7 @@ nav a+a{border-inline-start:0}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.who{padding:26px 0 0}.face{width:min(100%,400px);margin:18px auto 0}.name{font-size:24px}}
 nav a:hover,nav [aria-current],.card,.columns h2,main>section h2{border-color:var(--y)}.card{border-color:var(--hair);border-top-color:var(--y)}
 .columns article,.list article{border-color:var(--hair)}.hero .social a:hover,.social a:hover,.btn:hover{background:var(--y);border-color:var(--y);color:#1d1d1d}
-.next{border-color:var(--y)}.tv button span,.contact svg,.jobs li::marker{color:var(--y)}.bit.icon{background:var(--y);color:#1d1d1d}a:hover{color:#8a6300}.name:hover{color:inherit}.about .deck,.title{color:#1d1d1d}
+.next{border-color:var(--y)}.tv a span,.contact svg,.jobs li::marker{color:var(--y)}.bit.icon{background:var(--y);color:#1d1d1d}a:hover{color:#8a6300}.name:hover{color:inherit}.about .deck,.title{color:#1d1d1d}
 .ticker{background:#1d1d1d;color:#fff;font-size:13px;line-height:1.6}
 .ticker .wrap{display:flex;align-items:center;gap:14px}
 .ticker b{flex:none;background:var(--y);color:#1d1d1d;font-weight:800;padding:5px 12px;font-size:12.5px}
@@ -217,7 +216,7 @@ main h2>a:not(.xme){text-decoration:none}
 @media(max-width:860px){.live{display:none}.tweets{margin-top:0;border-top:0;padding-top:0}}
 /* إطار أصفر ثابت حول البث المباشر، مثل كاميرا صالح والقصاصات */
 .live{border:4px solid #cfa548;padding:12px 14px 14px}
-@media(min-width:861px){.live+script+.tweets{border-top:0;margin-top:14px}}
+@media(min-width:861px){.live+.tweets{border-top:0;margin-top:14px}}
 /* إعلاميين سعوديين: قائمة طولية تحت منشورات X تتحرك لأعلى بلا توقف، والتفاصيل في الصفحة */
 .belt{height:396px;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(transparent,#000 5%,#000 95%,transparent)}
 .belt ul{list-style:none;margin:0;padding:0;animation:belt calc(var(--n)*3.6s) linear infinite}@keyframes belt{to{transform:translateY(-100%)}}
@@ -250,7 +249,7 @@ footer .rel{display:block;font-size:15.5px;font-weight:600;white-space:normal}.r
 /* مقال واحد في الرئيسية: بعرض القسم، الصورة جنب النص */
 @media(min-width:861px){.three>article:only-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:22px;grid-template-rows:auto auto 1fr}.three>article:only-child>a:first-child{grid-row:1/-1}.three>article:only-child>:not(a){grid-column:2}.three>article:only-child .thumb{max-width:none;margin:0}.three>article:only-child h3{font-size:23px}}
 /* إذاعة الرياض: مشغلها الرسمي يفتح داخل القسم */
-.sba{border-bottom:0}.sba iframe{aspect-ratio:auto;height:420px}
+.tv:last-child{border-bottom:0}
 /* القصاصات في الرئيسية: بعرض الخط الأصفر كاملًا */
 .camera .photos.wall,.camera .wall+.more{max-width:none}@media(min-width:861px){.camera .photos.wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* كاميرا صالح في الرئيسية: بعرض الخط الأصفر مثل القصاصات */
