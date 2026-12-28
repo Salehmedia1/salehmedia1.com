@@ -131,7 +131,8 @@ camera=f'<section class="camera"><h2><a href="photos.html">كاميرا صالح
 latest=f'<section><h2><a href="articles.html">جديد المقالات</a></h2><div class="three">{plist(posts[:3])}</div></section>' if posts else ''
 hot=BIO.replace('التحرير الصحفي','<a href="works.html">التحرير الصحفي</a>').replace('الرصد والتحليل الإعلامي','<a href="about.html">الرصد والتحليل الإعلامي</a>')
 tick='<section class="ticker" aria-label="آخر الأخبار" hidden><div class="wrap"><b>آخر الأخبار</b><div class="run"><ul></ul></div><button type="button" aria-label="إيقاف الشريط">❚❚</button></div></section><script src="ticker.js"></script>'
-hero=tick+f'''<div class="hero"><div class="wrap"><div class="who"><h1>صالح الشيخ</h1><p class="say">{hot}</p>{ICONS}<a class="next" href="about.html">نبذة عني</a></div><img class="face" src="img/hero.jpg" alt="صورة {NAME}" width="1080" height="1080"></div></div>
+now='<div class="now" hidden><div class="wrap"><b></b><span></span><span></span><time></time></div></div><script src="clock.js"></script>'
+hero=now+tick+f'''<div class="hero"><div class="wrap"><div class="who"><h1>صالح الشيخ</h1><p class="say">{hot}</p>{ICONS}<a class="next" href="about.html">نبذة عني</a></div><img class="face" src="img/hero.jpg" alt="صورة {NAME}" width="1080" height="1080"></div></div>
 '''
 def pic(w):
     if not os.path.exists(f'img/t/{w[0]}.jpg'): return ''

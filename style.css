@@ -238,3 +238,8 @@ footer .rel{display:block;font-size:15.5px;font-weight:600;white-space:normal}.r
 .rel div{display:flex;flex-wrap:wrap;gap:0 34px}footer .rel a{padding:7px 0;border:0;color:#fff;text-decoration:none}footer .rel a:hover{color:var(--y)}
 .end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;margin-top:16px;padding-top:12px;border-top:1px solid #3a3a3a;font-size:14px}
 @media(max-width:860px){.rel div{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:0 14px}footer .rel{font-size:14px}}
+/* اليوم والتاريخان والوقت: سطر واحد أعلى الرئيسية */
+.now{border-top:1px solid var(--hair);background:var(--tint);font-size:14.5px;line-height:1.6}.now[hidden]{display:none}
+.now .wrap{display:flex;align-items:center;padding-top:7px;padding-bottom:7px;white-space:nowrap}
+.now b{font-weight:800}.now :is(span,time){font-weight:600}.now span::before{content:"";display:inline-block;width:1px;height:1em;background:#b9b9b5;margin:0 14px;vertical-align:-.12em}.now time{margin-inline-start:auto;font-weight:800;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.now{font-size:clamp(11px,3.3vw,14px)}.now .wrap{justify-content:space-between}.now time{margin:0;background:none}.now span::before{margin:0 clamp(5px,2vw,12px) 0 0;margin-inline:0 clamp(5px,2vw,12px)}}
