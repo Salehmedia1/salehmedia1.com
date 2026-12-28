@@ -243,3 +243,6 @@ footer .rel{display:block;font-size:15.5px;font-weight:600;white-space:normal}.r
 .now .wrap{display:flex;align-items:center;padding-top:7px;padding-bottom:7px;white-space:nowrap}
 .now b{font-weight:800}.now :is(span,time){font-weight:600}.now span::before{content:"";display:inline-block;width:1px;height:1em;background:#b9b9b5;margin:0 14px;vertical-align:-.12em}.now time{margin-inline-start:auto;font-weight:800;font-variant-numeric:tabular-nums}
 @media(max-width:860px){.now{font-size:clamp(11px,3.3vw,14px)}.now .wrap{justify-content:space-between}.now time{margin:0;background:none}.now span::before{margin:0 clamp(5px,2vw,12px) 0 0;margin-inline:0 clamp(5px,2vw,12px)}}
+/* صورة المقال */
+.read .lead{display:block;width:100%;height:auto;margin:0 0 20px;border:4px solid var(--y);box-sizing:border-box}.thumb{display:block;width:100%;max-width:420px;aspect-ratio:16/9;object-fit:cover;margin-bottom:10px;border:3px solid var(--y);box-sizing:border-box}
+.front section+section{margin-top:36px}aside section+section{margin-top:0}

@@ -54,7 +54,7 @@ SHORT={"المقالات والتقارير":"المقالات","الصحف ال
 # تعريف صاحب الموقع لمحركات البحث (لا يظهر للزائر)
 WHO='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://salehmedia1.com/#site","url":"https://salehmedia1.com/","name":NAME,"alternateName":"صالح الشيخ","inLanguage":"ar"},{"@type":"Person","@id":"https://salehmedia1.com/#saleh","name":NAME,"alternateName":["صالح الشيخ","Saleh Alshaikh"],"url":"https://salehmedia1.com/","image":"https://salehmedia1.com/img/hero.jpg","jobTitle":ROLE,"sameAs":[c[0] for c in CONTACT if c[0].startswith("https://")]}]},ensure_ascii=False)+'</script>\n'
 PAGES=[]
-def page(path,title,body,desc,root=''):
+def page(path,title,body,desc,root='',img=''):
     PAGES.append(path); home=path=='index.html'; url="https://salehmedia1.com/"+('' if home else path)
     t=f'{NAME} | {ROLE}' if home else f'{title} | {NAME}'
     nav=j(f'<a href="{root+f if f!="index.html" else (root or "./")}"{" aria-current=page" if f==path else ""}>{f'<span>{n}</span><i aria-hidden="true">{SHORT[n]}</i>' if n in SHORT else n}</a>' for f,n in NAV)
@@ -72,10 +72,7 @@ def page(path,title,body,desc,root=''):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="{SHARE}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{NAME}، {ROLE}">
+{f'<meta property="og:image" content="https://salehmedia1.com/{img}">' if img else f'<meta property="og:image" content="{SHARE}">{chr(10)}<meta property="og:image:width" content="1200">{chr(10)}<meta property="og:image:height" content="630">{chr(10)}<meta property="og:image:alt" content="{NAME}، {ROLE}">'}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 {'<meta name="google-site-verification" content="gGu4VLebb7an8XRslXQ1RE2uL5oBTSvKbnqN37LP4EM">'+chr(10)+WHO if home else ""}<link rel="preload" href="{root}fonts/arabic.woff2" as="font" type="font/woff2" crossorigin>
@@ -104,9 +101,12 @@ for f in glob.glob('content/*.md'):
     t,d,s=[x.strip() for x in head.split('\n')]
     posts.append((d,os.path.basename(f)[:-3],t,s,text))
 posts.sort(reverse=True)
+# صورة المقال اختيارية: img/a/اسم-المقال.jpg
+apic=lambda g:f'img/a/{g}.jpg' if os.path.exists(f'img/a/{g}.jpg') else ''
+os.makedirs('articles',exist_ok=True)
 for d,slug,t,s,text in posts:
-    page(f'articles/{slug}.html',t,f'<div class="read"><small>{day(d)}</small><p class="deck">{e(s)}</p>'+j(f'<p>{e(p)}</p>' for p in text.split('\n\n'))+'</div>',s,'../')
-plist=lambda P:j(f'<article><h3><a href="articles/{g}.html">{e(t)}</a></h3><small>{day(d)}</small><p>{e(s)}</p></article>' for d,g,t,s,_ in P)
+    page(f'articles/{slug}.html',t,f'<div class="read"><small>{day(d)}</small><p class="deck">{e(s)}</p>{f'<img class="lead" src="../{apic(slug)}" alt="{e(t)}">' if apic(slug) else ''}'+j(f'<p>{e(p)}</p>' for p in text.split('\n\n'))+'</div>',s,'../',apic(slug))
+plist=lambda P:j(f'<article>{f"<a href=\"articles/{g}.html\" tabindex=\"-1\" aria-hidden=\"true\"><img class=\"thumb\" src=\"{apic(g)}\" alt=\"\" loading=\"lazy\"></a>" if apic(g) else ""}<h3><a href="articles/{g}.html">{e(t)}</a></h3><small>{day(d)}</small><p>{e(s)}</p></article>' for d,g,t,s,_ in P)
 photo=f'<img class="portrait" src="photo.jpg" alt="صورة {NAME}">' if os.path.exists('photo.jpg') else ''
 TV=[("قناة العربية","UCahpxixMCwoANAftn6IxkTg"),("قناة الإخبارية","UCV01ajGl6nt09h40iDoHDNg")]
 live='<section class="live"><h2>بث مباشر</h2>'+j(f'<div class="tv"><button type="button" data-ch="{c}"><span aria-hidden="true">&#9654;</span> {n}</button></div>' for n,c in TV)+'<div class="radio"><b>إذاعة مونت كارلو الدولية</b><audio controls preload="none" src="https://montecarlodoualiya128k.ice.infomaniak.ch/mc-doualiya.mp3"></audio></div></section><script src="live.js"></script>'
