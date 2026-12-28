@@ -213,3 +213,5 @@ nav i{display:none;font-style:normal}
 @media(prefers-reduced-motion:reduce){.snap{display:none}}@media print{.snap{display:none}}
 /* عناوين أقسام الرئيسية روابط لصفحاتها */
 main h2>a:not(.xme){text-decoration:none}
+/* البث المباشر يظهر على شاشة الكمبيوتر فقط */
+@media(max-width:860px){.live{display:none}.tweets{margin-top:0;border-top:0;padding-top:0}}
