@@ -11,7 +11,7 @@
       stopTv();
       if (open) return;
       const f = document.createElement('iframe');
-      f.src = 'https://www.youtube.com/embed/live_stream?autoplay=1&channel=' + b.dataset.ch;
+      f.src = b.dataset.src || 'https://www.youtube.com/embed/live_stream?autoplay=1&channel=' + b.dataset.ch;
       f.title = 'بث مباشر: ' + b.textContent.trim();
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.allowFullscreen = true;
@@ -20,5 +20,4 @@
       b.setAttribute('aria-expanded', 'true');
     });
   });
-  document.querySelector('.radio a').addEventListener('click', stopTv);
 }

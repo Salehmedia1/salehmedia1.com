@@ -248,5 +248,5 @@ footer .rel{display:block;font-size:15.5px;font-weight:600;white-space:normal}.r
 .front section+section{margin-top:36px}aside section+section{margin-top:0}
 /* مقال واحد في الرئيسية: بعرض القسم، الصورة جنب النص */
 @media(min-width:861px){.three>article:only-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:22px;grid-template-rows:auto auto 1fr}.three>article:only-child>a:first-child{grid-row:1/-1}.three>article:only-child>:not(a){grid-column:2}.three>article:only-child .thumb{max-width:none;margin:0}.three>article:only-child h3{font-size:23px}}
-/* إذاعة الشرق: رابط للبث في موقعها */
-.radio a{display:block;font-weight:600;font-size:16px;text-decoration:none}.radio a>span{display:inline-block;color:var(--y);font-size:13px;margin-inline-end:6px;transform:scaleX(-1)}.radio a small{font-size:13px;margin-inline-start:23px}
+/* إذاعة الرياض: مشغلها الرسمي يفتح داخل القسم */
+.sba{border-bottom:0}.sba iframe{aspect-ratio:auto;height:420px}
