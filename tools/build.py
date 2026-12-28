@@ -1,6 +1,6 @@
 """يبني صفحات الموقع. التشغيل من مجلد الموقع: python3 tools/build.py
 مقال جديد: ملف content/اسم-بالانجليزي.md أوله: العنوان، ثم التاريخ 2026-12-27، ثم الملخص، ثم سطر فارغ ثم الفقرات."""
-import glob, hashlib, html, os, re
+import glob, hashlib, html, json, os, re
 from datetime import date
 MONTHS="يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر".split()
 def day(s):
@@ -51,8 +51,11 @@ LINKS='<nav class="rel" aria-label="روابط ذات صلة"><b>روابط ذا
 SHARE=f'https://salehmedia1.com/share.jpg?v={hashlib.md5(open("share.jpg","rb").read()).hexdigest()[:8]}'
 # أسماء مختصرة تظهر في القائمة المصغّرة على الجوال فقط
 SHORT={"المقالات والتقارير":"المقالات","الصحف الورقية":"الصحف","كاميرا صالح":"الكاميرا","نبذة عني":"النبذة","إعلاميين سعوديين":"الإعلاميين"}
+# تعريف صاحب الموقع لمحركات البحث (لا يظهر للزائر)
+WHO='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://salehmedia1.com/#site","url":"https://salehmedia1.com/","name":NAME,"alternateName":"صالح الشيخ","inLanguage":"ar"},{"@type":"Person","@id":"https://salehmedia1.com/#saleh","name":NAME,"alternateName":["صالح الشيخ","Saleh Alshaikh"],"url":"https://salehmedia1.com/","image":"https://salehmedia1.com/img/hero.jpg","jobTitle":ROLE,"sameAs":[c[0] for c in CONTACT if c[0].startswith("https://")]}]},ensure_ascii=False)+'</script>\n'
+PAGES=[]
 def page(path,title,body,desc,root=''):
-    home=path=='index.html'; url="https://salehmedia1.com/"+('' if home else path)
+    PAGES.append(path); home=path=='index.html'; url="https://salehmedia1.com/"+('' if home else path)
     t=f'{NAME} | {ROLE}' if home else f'{title} | {NAME}'
     nav=j(f'<a href="{root+f if f!="index.html" else (root or "./")}"{" aria-current=page" if f==path else ""}>{f'<span>{n}</span><i aria-hidden="true">{SHORT[n]}</i>' if n in SHORT else n}</a>' for f,n in NAV)
     head='' if home else f'<h1 class="title">{e(title)}{dict([("photos.html",CAM),("clips.html",NEWS)]).get(path,"")}</h1>'
@@ -75,7 +78,7 @@ def page(path,title,body,desc,root=''):
 <meta property="og:image:alt" content="{NAME}، {ROLE}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
-<link rel="preload" href="{root}fonts/arabic.woff2" as="font" type="font/woff2" crossorigin>
+{WHO if home else ""}<link rel="preload" href="{root}fonts/arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}style.css">
 </head>
 <body>
@@ -218,6 +221,10 @@ page('papers.html','الصحف الورقية','<p class="deck">أعداد ال�
 page('clips.html','قصاصات من العدد الورقي',cuts(CLIPS,' all')+GAL,f'قصاصات من أعمال {NAME} في العدد الورقي.')
 # لقطة الافتتاح: كاميرا ويد تضغط زر التصوير ثم تختفي بعد ثانيتين (tools/snap.html)
 page('photos.html','كاميرا صالح',open('tools/snap.html',encoding='utf-8').read()+shots(PHOTOS).replace('class="photos"','class="photos all"')+GAL,f'صور من تصوير {NAME}.')
+
+# خريطة الموقع وملف robots لمحركات البحث
+open('sitemap.xml','w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+j(f'<url><loc>https://salehmedia1.com/{"" if p=="index.html" else p}</loc></url>\n' for p in sorted(PAGES,key=lambda p:p!='index.html'))+'</urlset>\n')
+open('robots.txt','w').write('User-agent: *\nAllow: /\n\nSitemap: https://salehmedia1.com/sitemap.xml\n')
 
 # واجهة ما قبل الإطلاق: GATE=الرمز python3 tools/build.py، والدخول من الرابط salehmedia1.com/#الرمز
 # للإطلاق الرسمي: python3 tools/build.py بدون GATE
