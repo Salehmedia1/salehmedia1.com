@@ -44,7 +44,7 @@ CAM='<span class="cam" aria-hidden="true">📸</span>'
 NEWS='<span class="news" aria-hidden="true">📰<i></i><i></i><i></i></span>'
 GAL='<link rel="stylesheet" href="photoswipe/photoswipe.css"><script type="module" src="gallery.js"></script>'
 # عدّاد الزوار GoatCounter: يكتب هنا رمز الحساب، وإن كان فارغًا لا يضاف شيء للصفحات
-GOAT=""
+GOAT="salehmedia1"
 SHARE=f'https://salehmedia1.com/share.jpg?v={hashlib.md5(open("share.jpg","rb").read()).hexdigest()[:8]}'
 def page(path,title,body,desc,root=''):
     home=path=='index.html'; url="https://salehmedia1.com/"+('' if home else path)
