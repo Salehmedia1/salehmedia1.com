@@ -1,11 +1,3 @@
-// عند اختيار صورة يقوى إطارها لحظة ثم تفتح
-document.querySelectorAll('.photos a').forEach(a => a.addEventListener('click', e => {
-  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-  e.preventDefault();
-  document.querySelectorAll('.photos a.on').forEach(x => x.classList.remove('on'));
-  a.classList.add('on');
-  setTimeout(() => { location.href = a.href; }, 380);
-}));
 // في الرئيسية: الإطار الأصفر المخفي يظهر على صور كل قسم بالدور، ويوقف بالزر
 document.querySelectorAll('.camera').forEach(sec => {
   const box = sec.querySelector('.photos'), btn = sec.querySelector('button');

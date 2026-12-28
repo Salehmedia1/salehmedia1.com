@@ -42,6 +42,10 @@ NAV=[("index.html","الرئيسية"),("works.html","الأعمال"),("article
 # رموز متحركة جنب العناوين
 CAM='<span class="cam" aria-hidden="true">📸</span>'
 NEWS='<span class="news" aria-hidden="true">📰<i></i><i></i><i></i></span>'
+GAL='<link rel="stylesheet" href="photoswipe/photoswipe.css"><script type="module" src="gallery.js"></script>'
+# عدّاد الزوار GoatCounter: يكتب هنا رمز الحساب، وإن كان فارغًا لا يضاف شيء للصفحات
+GOAT=""
+SHARE=f'https://salehmedia1.com/share.jpg?v={hashlib.md5(open("share.jpg","rb").read()).hexdigest()[:8]}'
 def page(path,title,body,desc,root=''):
     home=path=='index.html'; url="https://salehmedia1.com/"+('' if home else path)
     t=f'{NAME} | {ROLE}' if home else f'{title} | {NAME}'
@@ -59,6 +63,12 @@ def page(path,title,body,desc,root=''):
 <meta property="og:title" content="{e(t)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{SHARE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{NAME}، {ROLE}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{root}fonts/arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}style.css">
@@ -71,7 +81,7 @@ def page(path,title,body,desc,root=''):
 </main>
 <footer><div class="wrap"><span>{NAME}، الرياض</span>{ICONS}</div></footer>
 </div>
-<script src="{root}reveal.js"></script>
+<script src="{root}reveal.js"></script>{f'<script data-goatcounter="https://{GOAT}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if GOAT else ''}
 </body>
 </html>
 '''
@@ -101,7 +111,7 @@ CLIPS=[("tehran","الفشل يدفع طهران لاختلاق الإشاعات
 ("veggies",'ركود في "خضار طيبة" بعد الارتفاعات'),("miqat",'"ذو الحليفة".. تحفة معمارية تعانقها نوايا "حجاج الشام"'),("visitors","والمواقع التاريخية وجهة زوار مدينة الرسول"),("sleeper",'التحقيق مع مدير مدرسة "الطالب النائم"'),("appeal",'انطلاق العمل بـ"محكمة الاستئناف" في "طيبة"'),("simsim",'"افتح يا سمسم" يطل في يناير المقبل'),("rights","التجارة تواصل معارضها للتعريف بحقوق المستهلكين"),("engineers",'الشقاوي: 1700 مهندس بـ"شهادات مزورة" وسنكشف الأسماء قريبا'),("housing",'"الهندسية": المجتمع يرفض ثقافة البناء الاقتصادي'),("bodyclock",'ضبط "الساعة البيولوجية" للطلاب يؤرق الأسر'),("grains","تجار الحبوب يقطعون 1500 كلم لبيعها في المدينة المنورة"),("cleaners",'توقف عمال النظافة يكدس النفايات في "طيبة"'),("municipal",'"أمانة طيبة" تستعين بـ"البلديات" لمواجهة أزمة النظافة'),("airport",'هدايا المغادرين ترفع مبيعات "مطار المدينة" للضعف'),("begging","المدينة المنورة.. تسول الأطفال يضايق زوار المعالم التاريخية"),("school","أسعار الأدوات المدرسية تواصل الارتفاع واستياء من المستهلكين"),("yanbu","والبرد ينعش الواجهة البحرية في ينبع"),("column","إزالة مخالفة بمخالفة، مقال عن تحقيقي في صحيفة الوطن")]
 # أول 6 قصاصات في الرئيسية، والكل في صفحة clips.html
 cuts=lambda C,x='':f'<div class="photos wall{x}">'+j(f'<a href="img/{i}.jpg"{" class=wide" if size(i)[0]>size(i)[1]*1.25 else ""}><img src="img/{i}.jpg" alt="{e(c)}{"" if i=="column" else "، قصاصة من صحيفة الوطن"}" width="{size(i)[0]}" height="{size(i)[1]}" loading="lazy"><b>{e(c)}</b></a>' for i,c in C)+'</div>'
-clips=f'<section class="camera"><h2>قصاصات من العدد الورقي{NEWS}</h2>{cuts(CLIPS[:6])}<div class="more"><a class="next" href="clips.html">المزيد</a><button type="button" hidden></button></div></section><script src="camera.js"></script>'
+clips=f'<section class="camera"><h2>قصاصات من العدد الورقي{NEWS}</h2>{cuts(CLIPS[:6])}<div class="more"><a class="next" href="clips.html">المزيد</a><button type="button" hidden></button></div></section><script src="camera.js"></script>{GAL}'
 # كاميرا صالح: الصور في img/p، والأحدث إضافة أولًا. أول 4 تظهر في الرئيسية (الحركة في camera.js) والباقي في صفحة photos.html
 PHOTOS=["8824","9214","5436","3056","8900","9226","7963","8048","9926","5682","9413","8898","2957","3267","9176"]
 shots=lambda P:'<div class="photos">'+j(f'<a href="img/p/{i}.jpg"><img src="img/p/{i}.jpg" alt="من تصوير {NAME}" width="{size("p/"+i)[0]}" height="{size("p/"+i)[1]}" loading="lazy"></a>' for i in P)+'</div>'
@@ -138,8 +148,8 @@ page('contact.html','التواصل',f'<div class="contact">{j(f"""<a href="{u}"
 # الشرق الأوسط: رقم العدد يزيد واحدًا كل يوم، والعدد 17561 صدر في 2026-12-27
 PAPERS=[("الشرق الأوسط","لندن","https://aawsat.com/files/pdf/issue17561/"),("عكاظ","جدة","https://www.okaz.com.sa/digital"),("الجزيرة","الرياض","https://www.al-jazirah.com/index.htm"),("الوطن","أبها","https://www.alwatan.com.sa/print"),("المدينة","جدة","https://www.al-madina.com/issue"),("اليوم","الدمام","https://www.pressreader.com/newspapers/n/alyaum/issues"),("مكة","مكة المكرمة","https://makkahnewspaper.com/archive"),("البلاد","جدة","https://albiladdaily.com/pdfs/"),("عرب نيوز","بالإنجليزية","https://www.pressreader.com/newspapers/n/arab-news/issues")]
 page('papers.html','الصحف الورقية','<p class="deck">أعداد الصحف السعودية كما تصدر على الورق. اختر الصحيفة ليفتح عددها.</p><p class="today" hidden></p><div class="papers">'+j(f'<a href="{u}" target="_blank" rel="noopener"><small>{c}</small><b>{n}</b><i aria-hidden="true"></i><span>تصفح العدد</span></a>' for n,c,u in PAPERS)+"""</div><script>(function(){var t=document.querySelector('.today');t.textContent=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Riyadh'}).format(new Date());t.hidden=false;var d=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),n=17561+Math.round((Date.parse(d)-Date.parse('2026-12-27'))/864e5);if(n>17561)document.querySelector('.papers a[href*="aawsat"]').href='https://aawsat.com/files/pdf/issue'+n+'/'})()</script>""",'أعداد الصحف السعودية الورقية اليومية في مكان واحد.')
-page('clips.html','قصاصات من العدد الورقي',cuts(CLIPS,' all')+'<script src="camera.js"></script>',f'قصاصات من أعمال {NAME} في العدد الورقي.')
-page('photos.html','كاميرا صالح',shots(PHOTOS).replace('class="photos"','class="photos all"')+'<script src="camera.js"></script>',f'صور من تصوير {NAME}.')
+page('clips.html','قصاصات من العدد الورقي',cuts(CLIPS,' all')+'<script src="camera.js"></script>'+GAL,f'قصاصات من أعمال {NAME} في العدد الورقي.')
+page('photos.html','كاميرا صالح',shots(PHOTOS).replace('class="photos"','class="photos all"')+'<script src="camera.js"></script>'+GAL,f'صور من تصوير {NAME}.')
 
 # واجهة ما قبل الإطلاق: GATE=الرمز python3 tools/build.py، والدخول من الرابط salehmedia1.com/#الرمز
 # للإطلاق الرسمي: python3 tools/build.py بدون GATE
