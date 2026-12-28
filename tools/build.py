@@ -143,11 +143,11 @@ def pic(w):
     if not os.path.exists(f'img/t/{w[0]}.jpg'): return ''
     return f'<a class="pic" href="{W}article/{w[0]}" tabindex="-1" aria-hidden="true"><img src="img/t/{w[0]}.jpg?v={hashlib.md5(open(f"img/t/{w[0]}.jpg","rb").read()).hexdigest()[:6]}" alt="" width="400" height="400" loading="lazy"></a>'
 CREDIT={226193:"واس"}  # مصدر الصورة إن لزم ذكره
-def card(sec,w):
+def card(sec,w,date=True):
     tag=f'<span>{sec}</span>' if sec else ''
     n=len(w[2]); size='s1' if n<28 else 's2' if n<40 else 's3' if n<52 else 's4'  # العنوان القصير أكبر حتى يملأ نصفه
-    return f'<article class="card {size}{"" if pic(w) else " solo"}"><div>{tag}<h3><a href="{W}article/{w[0]}">{e(w[2])}</a></h3><small>صحيفة الوطن<time>{day(w[1])}</time>{f"<em>الصورة: {CREDIT[w[0]]}</em>" if w[0] in CREDIT else ""}</small></div>{pic(w)}</article>'
-cards=j(card(k,w) for k,w in TOP)
+    return f'<article class="card {size}{"" if pic(w) else " solo"}"><div>{tag}<h3><a href="{W}article/{w[0]}">{e(w[2])}</a></h3><small>صحيفة الوطن{f"<time>{day(w[1])}</time>" if date else ""}{f"<em>الصورة: {CREDIT[w[0]]}</em>" if w[0] in CREDIT else ""}</small></div>{pic(w)}</article>'
+cards=j(card(k,w,False) for k,w in TOP)  # الرئيسية بلا تواريخ
 tweets=j(f'<li><a href="https://x.com/Salehmedia1/status/{i}">{e(t)}</a><small>{day(d).rsplit(" ",1)[0]}</small></li>' for i,d,t in TWEETS)
 # إعلاميين سعوديين: (رمز بالإنجليزي، الاسم، الصفة، نبذة مختصرة للرئيسية، [فقرات التفاصيل]، [(السنة، المحطة)]، رابط حسابه أو "")، والصورة في img/m/الرمز.jpg
 MEDIA=[
@@ -203,7 +203,7 @@ def strip():
     li=lambda hid:j(f'<li><a href="media.html#{i}"{hid}>{mface(i,n)}<span><b>{e(n)}</b><small>{e(b)}</small></span></a></li>' for i,n,r,b,d,m,u in one)
     return f'<section class="figures"><h2><a href="media.html">إعلاميين سعوديين</a></h2><div class="belt"><ul style="--n:{len(one)}">{li("")}</ul><ul style="--n:{len(one)}" aria-hidden="true">{li(' tabindex="-1"')}</ul></div><a class="next" href="media.html">المزيد</a></section>'
 page('media.html','إعلاميين سعوديين','<div class="people">'+j(f'<article id="{i}">{mface(i,n)}<div><h2>{e(n)}</h2><small>{e(r)}</small>'+j(f'<p>{e(x)}</p>' for x in d)+(f'<h3>أبرز المحطات</h3><dl>'+j(f'<dt>{e(y)}</dt><dd>{e(x)}</dd>' for y,x in m)+'</dl>' if m else '')+(f'<a href="{e(u)}">حسابه</a>' if u else '')+'</div></article>' for i,n,r,b,d,m,u in MEDIA)+'</div>' if MEDIA else '<p class="deck">قريبًا.</p>','إعلاميين سعوديين: صورهم ومعلومات عنهم.')
-page('index.html',NAME,(hero,f'''<div class="front"><div>{latest}<section><h2><a href="works.html">أبرز الأعمال</a></h2><div class="cards">{cards}</div><a class="btn" href="works.html">كل الأعمال</a></section></div><aside>{live}<section class="tweets"><h2>منشورات منصة X<a class="xme" href="https://x.com/Salehmedia1" aria-label="حسابي في منصة إكس">{svg(next(c[3] for c in CONTACT if c[1]=="منصة إكس"))}</a></h2><div class="feed" hidden></div><ul class="lines mine">{tweets}</ul></section><script src="tweets.js"></script>{strip()}</aside></div>
+page('index.html',NAME,(hero,f'''<div class="front"><div>{latest}<section><h2><a href="works.html">أبرز الأعمال</a></h2><div class="cards">{cards}</div><a class="btn" href="works.html">كل الأعمال</a></section></div><aside><div class="up">{live}<section class="tweets"><h2>منشورات منصة X<a class="xme" href="https://x.com/Salehmedia1" aria-label="حسابي في منصة إكس">{svg(next(c[3] for c in CONTACT if c[1]=="منصة إكس"))}</a></h2><div class="feed" hidden></div><ul class="lines mine">{tweets}</ul></section><script src="tweets.js"></script></div>{strip()}</aside></div>
 {camera}{clips}<script src="intro.js"></script>'''),f'الموقع الشخصي لـ{NAME}، {ROLE} في الرياض: أعمال صحفية ومقالات وخبرات.')
 page('works.html','الأعمال',f'<p class="deck">مختارات من الأعمال</p><section class="top"><h2>{POL}</h2><div class="cards">{j(card("",w) for w in sorted(WORKS[POL],key=lambda w:not pic(w)))}</div></section><div class="columns">{j(f"<section><h2>{k}</h2>{j(item(w) for w in v)}</section>" for k,v in list(WORKS.items())[1:])}</div><a class="btn" href="{ARCH}">الأرشيف الكامل في صحيفة الوطن: 233 مادة</a>',f'مختارات من أعمال {NAME} الصحفية.')
 page('articles.html','المقالات والتقارير',f'<div class="list">{plist(posts)}</div>' if posts else f'<p class="deck">هنا أنشر مقالاتي وتقاريري الجديدة. وحتى يصدر أولها، تجد ما كتبته سابقًا في <a href="works.html">صفحة الأعمال</a>.</p>',f'مقالات وتقارير {NAME}.')
