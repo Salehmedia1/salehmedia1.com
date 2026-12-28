@@ -1,4 +1,4 @@
-// شريط الأخبار: عناوين سبق مع رابط كل خبر ومصدره، وفق شروط sabq.org/rss. يختفي إن تعذر الجلب
+// شريط الأخبار: عناوين العربية (السعودية) مع رابط كل خبر ومصدره. يختفي إن تعذر الجلب
 {
   const bar = document.querySelector('.ticker'), list = bar.querySelector('ul'), stop = bar.querySelector('button');
   const run = () => {
@@ -16,10 +16,10 @@
   });
   const load = u => fetch(u, { signal: AbortSignal.timeout(6000) }).then(r => r.ok ? r.json() : Promise.reject());
   load('https://raw.githubusercontent.com/Salehmedia1/salehmedia1.com/news/news.json').catch(() => load('news.json')).then(d => {
-    const items = d.items.filter(i => i.t && i.u.startsWith('https://sabq.org/')).map(i => {
+    const items = d.items.filter(i => i.t && /^https:\/\/(www\.alarabiya\.net|sabq\.org)\//.test(i.u)).map(i => {
       const li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('small');
       a.href = i.u; a.textContent = i.t; a.target = '_blank'; a.rel = 'noopener';
-      s.textContent = 'المصدر: سبق';
+      s.textContent = 'المصدر: ' + d.source;
       a.append(s); li.append(a); return li;
     });
     if (!items.length) return;
