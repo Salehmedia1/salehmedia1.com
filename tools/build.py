@@ -78,7 +78,7 @@ def page(path,title,body,desc,root=''):
 <meta property="og:image:alt" content="{NAME}، {ROLE}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
-{WHO if home else ""}<link rel="preload" href="{root}fonts/arabic.woff2" as="font" type="font/woff2" crossorigin>
+{'<meta name="google-site-verification" content="gGu4VLebb7an8XRslXQ1RE2uL5oBTSvKbnqN37LP4EM">'+chr(10)+WHO if home else ""}<link rel="preload" href="{root}fonts/arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}style.css">
 </head>
 <body>
