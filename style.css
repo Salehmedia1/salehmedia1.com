@@ -232,3 +232,9 @@ main h2>a:not(.xme){text-decoration:none}
 @media(prefers-reduced-motion:reduce){.belt{overflow-x:auto}.belt ul{animation:none}.belt ul+ul{display:none}}
 /* ثمانية أقسام في القائمة: مساحة أكبر لها على الكمبيوتر حتى لا تلامس زر السيرة */
 @media(min-width:861px){header:not(.mini) .bar{grid-template-columns:auto minmax(0,1fr) auto}header:not(.mini) nav{font-size:clamp(12px,1.18vw,15px)}header:not(.mini) nav a{padding:9px clamp(3px,.5vw,7px)}}
+/* الفوتر: روابط ذات صلة، ثم الحقوق وأيقونات التواصل */
+footer .wrap{display:block;padding-top:26px;padding-bottom:14px}
+footer .rel{display:block;font-size:15.5px;font-weight:600;white-space:normal}.rel b{display:block;color:var(--y);font-size:18px;font-weight:800;margin-bottom:6px}
+.rel div{display:flex;flex-wrap:wrap;gap:0 34px}footer .rel a{padding:7px 0;border:0;color:#fff;text-decoration:none}footer .rel a:hover{color:var(--y)}
+.end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;margin-top:16px;padding-top:12px;border-top:1px solid #3a3a3a;font-size:14px}
+@media(max-width:860px){.rel div{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:0 14px}footer .rel{font-size:14px}}

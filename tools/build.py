@@ -45,6 +45,9 @@ NEWS='<span class="news" aria-hidden="true">📰<i></i><i></i><i></i></span>'
 GAL='<link rel="stylesheet" href="photoswipe/photoswipe.css"><script type="module" src="gallery.js"></script>'
 # عدّاد الزوار GoatCounter: يكتب هنا رمز الحساب، وإن كان فارغًا لا يضاف شيء للصفحات
 GOAT="salehmedia1"
+# روابط ذات صلة: في الفوتر الأسود أسفل كل الصفحات
+USEFUL=[("وزارة الإعلام","https://media.gov.sa/"),("وكالة الأنباء السعودية (واس)","https://www.spa.gov.sa/"),("التواصل الحكومي","https://x.com/CGCSaudi"),("هيئة الصحفيين السعوديين","https://sju.org.sa/")]
+LINKS='<nav class="rel" aria-label="روابط ذات صلة"><b>روابط ذات صلة</b><div>'+j(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n,u in USEFUL)+'</div></nav>'
 SHARE=f'https://salehmedia1.com/share.jpg?v={hashlib.md5(open("share.jpg","rb").read()).hexdigest()[:8]}'
 # أسماء مختصرة تظهر في القائمة المصغّرة على الجوال فقط
 SHORT={"المقالات والتقارير":"المقالات","الصحف الورقية":"الصحف","كاميرا صالح":"الكاميرا","نبذة عني":"النبذة","إعلاميين سعوديين":"الإعلاميين"}
@@ -81,7 +84,7 @@ def page(path,title,body,desc,root=''):
 {hero}<main class="wrap">
 {head}{body}
 </main>
-<footer><div class="wrap"><span>{NAME}، الرياض</span>{ICONS}</div></footer>
+<footer><div class="wrap">{LINKS}<div class="end"><span>جميع الحقوق محفوظة، صالح الشيخ 2026</span>{ICONS}</div></div></footer>
 </div>
 <script src="{root}reveal.js"></script>{f'<script data-goatcounter="https://{GOAT}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if GOAT else ''}
 </body>
