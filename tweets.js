@@ -9,7 +9,7 @@
       box.hidden = false;
       box.classList.add('wait');
       t.widgets.createTimeline({ sourceType: 'profile', screenName: 'Salehmedia1' }, box,
-        { height: 460, lang: 'ar', dnt: true, chrome: 'noheader nofooter transparent' })
+        { height: 240, lang: 'ar', dnt: true, chrome: 'noheader nofooter transparent' })
         .then(el => setTimeout(() => {
           const ok = el && el.getBoundingClientRect().height > 150;
           box.classList.remove('wait');
