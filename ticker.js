@@ -1,4 +1,4 @@
-// شريط الأخبار: عناوين العربية (السعودية) مع رابط كل خبر ومصدره. يختفي إن تعذر الجلب
+// شريط الأخبار: عناوين سبق مع رابط كل خبر ومصدره، وفق شروط sabq.org/rss. يختفي إن تعذر الجلب
 {
   const bar = document.querySelector('.ticker'), list = bar.querySelector('ul'), stop = bar.querySelector('button');
   const run = () => {

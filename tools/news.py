@@ -1,20 +1,12 @@
-"""يجلب آخر عناوين «السعودية» من خلاصة العربية الرسمية (https://www.alarabiya.net/tools/mrss) ويحفظ العنوان والرابط فقط"""
+"""يجلب آخر عناوين سبق من خلاصتها الرسمية (الشروط: https://sabq.org/rss) ويحفظ العنوان والرابط فقط"""
 import json, sys, urllib.request
-import xml.etree.ElementTree as ET
-from email.utils import parsedate_to_datetime
-FEED = 'https://www.alarabiya.net/feed/rss2/ar/saudi-today.xml'
+FEED = 'https://sabq.org/api/rss/articles.json?limit=20'
 
-def pick(xml):
-    out = []
-    for i in ET.fromstring(xml).iter('item'):
-        t, u, d = ((i.findtext(k) or '').strip() for k in ('title', 'link', 'pubDate'))
-        if t and d and u.startswith('https://www.alarabiya.net/'):
-            out.append((parsedate_to_datetime(d), t, u))
-    out.sort(key=lambda x: x[0], reverse=True)
-    return [{'t': t, 'u': u} for _, t, u in out[:20]]
+def pick(feed):
+    return [{'t': i['title'].strip(), 'u': i['url']} for i in feed['items'] if i.get('title') and i.get('url', '').startswith('https://sabq.org/')]
 
 if __name__ == '__main__':
     q = urllib.request.Request(FEED, headers={'User-Agent': 'salehmedia1.com headline ticker'})
-    items = pick(urllib.request.urlopen(q, timeout=30).read())
+    items = pick(json.load(urllib.request.urlopen(q, timeout=30)))
     if not items: sys.exit('لا توجد عناوين')
-    json.dump({'source': 'العربية', 'items': items}, open(sys.argv[1], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump({'source': 'سبق', 'items': items}, open(sys.argv[1], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
