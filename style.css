@@ -255,3 +255,6 @@ footer .rel{display:block;font-size:15.5px;font-weight:600;white-space:normal}.r
 @media(min-width:861px){.front>aside{align-self:stretch;display:flex;flex-direction:column}.figures{flex:1;display:flex;flex-direction:column}.belt{flex:1 1 0;height:auto;min-height:246px}.figures .next{align-self:flex-start}}
 /* القصاصات في الرئيسية: بعرض الخط الأصفر كاملًا */
 .camera .photos.wall,.camera .wall+.more{max-width:none}@media(min-width:861px){.camera .photos.wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* كاميرا صالح في الرئيسية: بعرض الخط الأصفر مثل القصاصات */
+.camera .photos,.camera .more{max-width:none}@media(min-width:861px){.camera .photos:not(.wall){grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card em{display:block;font-style:normal;font-size:12px}

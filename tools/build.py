@@ -142,10 +142,11 @@ hero=now+tick+f'''<div class="hero"><div class="wrap"><div class="who"><h1>صا�
 def pic(w):
     if not os.path.exists(f'img/t/{w[0]}.jpg'): return ''
     return f'<a class="pic" href="{W}article/{w[0]}" tabindex="-1" aria-hidden="true"><img src="img/t/{w[0]}.jpg?v={hashlib.md5(open(f"img/t/{w[0]}.jpg","rb").read()).hexdigest()[:6]}" alt="" width="400" height="400" loading="lazy"></a>'
+CREDIT={226193:"واس"}  # مصدر الصورة إن لزم ذكره
 def card(sec,w):
     tag=f'<span>{sec}</span>' if sec else ''
     n=len(w[2]); size='s1' if n<28 else 's2' if n<40 else 's3' if n<52 else 's4'  # العنوان القصير أكبر حتى يملأ نصفه
-    return f'<article class="card {size}{"" if pic(w) else " solo"}"><div>{tag}<h3><a href="{W}article/{w[0]}">{e(w[2])}</a></h3><small>صحيفة الوطن<time>{day(w[1])}</time></small></div>{pic(w)}</article>'
+    return f'<article class="card {size}{"" if pic(w) else " solo"}"><div>{tag}<h3><a href="{W}article/{w[0]}">{e(w[2])}</a></h3><small>صحيفة الوطن<time>{day(w[1])}</time>{f"<em>الصورة: {CREDIT[w[0]]}</em>" if w[0] in CREDIT else ""}</small></div>{pic(w)}</article>'
 cards=j(card(k,w) for k,w in TOP)
 tweets=j(f'<li><a href="https://x.com/Salehmedia1/status/{i}">{e(t)}</a><small>{day(d).rsplit(" ",1)[0]}</small></li>' for i,d,t in TWEETS)
 # إعلاميين سعوديين: (رمز بالإنجليزي، الاسم، الصفة، نبذة مختصرة للرئيسية، [فقرات التفاصيل]، [(السنة، المحطة)]، رابط حسابه أو "")، والصورة في img/m/الرمز.jpg
