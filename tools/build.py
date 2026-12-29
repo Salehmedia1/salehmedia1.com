@@ -43,7 +43,7 @@ CONTACT=[("tel:+966544490544","الجوال","0544490544",'<path d="M5 4h4l2 5-2
 WA='<path d="M4 20l1.2-4.1A8 8 0 1 1 8.2 19z"/><path d="M9 8.6c-.3 3.4 3 6.700 6.400 6.400l.8-1.700-2.100-1.200-1 .9a4.500 4.500 0 0 1-2.100-2.100l.9-1-1.200-2.100z"/>'
 WHATS=("https://wa.me/966544490544","واتساب","0544490544",WA)  # في صفحة التواصل فقط
 ICONS='<div class="social">'+j(f'<a href="{u}" aria-label="{n}">{svg(p)}</a>' for u,n,_,p in CONTACT)+'</div>'
-NAV=[("index.html","الرئيسية"),("works.html","الأعمال"),("articles.html","المقالات والتقارير"),("papers.html","الصحف الورقية"),("photos.html","كاميرا صالح"),("media.html","إعلاميين سعوديين"),("about.html","نبذة عني"),("contact.html","التواصل")]
+NAV=[("index.html","الرئيسية"),("works.html","الأعمال"),("articles.html","المقالات والتقارير"),("papers.html","الصحف الورقية"),("photos.html","كاميرا صالح"),("about.html","نبذة عني"),("contact.html","التواصل")]
 # رموز متحركة جنب العناوين
 CAM='<span class="cam" aria-hidden="true">📸</span>'
 NEWS='<span class="news" aria-hidden="true">📰<i></i><i></i><i></i></span>'
@@ -229,7 +229,7 @@ page('about.html','نبذة عني',f'''<div class="about"><div><p class="deck">
 <section><h2>الخبرات</h2><ol class="jobs">{j(f'<li><div>{j(f"<h3>{t}</h3><p>{o}</p><small>{y}</small>" for t,o,y in R)}</div><ul>{j(f"<li>{b}</li>" for b in B)}</ul></li>' for R,B in JOBS)}</ol></section>
 <div class="columns"><section><h2>المؤهل العلمي</h2><p>بكالوريوس اتصال وإعلام، جامعة طيبة. المعدل 4.25 من 5.</p></section><section><h2>المهارات</h2><ul class="lines">{j(f"<li>{s}</li>" for s in SKILLS)}</ul></section><section><h2>الدورات التدريبية والشهادات</h2><ul class="lines">{j(f"<li>{s}</li>" for s in COURSES)}</ul></section></div>
 <a class="btn" href="contact.html">تواصل معي</a>''',f'نبذة عن {NAME}: مسيرته وخبراته ومؤهلاته في الاتصال والإعلام.')
-page('contact.html','التواصل',f'<div class="contact">{j(f"""<a href="{u}">{svg(p)}<span><small>{n}</small><b dir="ltr">{v}</b></span></a>""" for u,n,v,p in [CONTACT[0],WHATS]+CONTACT[1:])}</div>',f'طرق التواصل مع {NAME}.')
+page('contact.html','التواصل',f'<div class="contact">{j(f"""<a href="{u}">{svg(p)}<span><small>{n}</small><b dir="ltr">{v}</b></span></a>""" for u,n,v,p in CONTACT[:2])}</div><div class="apps">{j(f"""<a href="{u}">{svg(p)}<b>{n}</b></a>""" for u,n,_,p in [WHATS]+CONTACT[2:])}</div>',f'طرق التواصل مع {NAME}.')
 
 # الصحف الورقية: كل رابط يفتح صفحة أعداد الصحيفة
 # الشرق الأوسط: رقم العدد يزيد واحدًا كل يوم، والعدد 17561 صدر في 2026-12-27
