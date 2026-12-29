@@ -61,7 +61,9 @@ PAGES=[]
 def share(t,u):
     wa=svg('<path d="M4 20l1.2-4.1A8 8 0 1 1 8.2 19z"/><path d="M9 8.6c-.3 3.4 3 6.700 6.400 6.400l.8-1.700-2.100-1.200-1 .9a4.500 4.500 0 0 1-2.100-2.100l.9-1-1.200-2.100z"/>')
     x=svg(next(c[3] for c in CONTACT if c[1]=="منصة إكس"))
-    return f'<div class="share"><span>مشاركة</span><a aria-label="مشاركة عبر واتساب" href="https://wa.me/?text={quote(t+chr(10)+u)}" target="_blank" rel="noopener">{wa}</a><a aria-label="مشاركة عبر إكس" href="https://x.com/intent/post?text={quote(t)}&amp;url={quote(u,safe="")}" target="_blank" rel="noopener">{x}</a></div>'
+    link=svg('<path d="M10 14a4 4 0 0 0 5.700 0l3.100-3.100a4 4 0 0 0-5.700-5.700L12 6.300"/><path d="M14 10a4 4 0 0 0-5.700 0l-3.100 3.100a4 4 0 0 0 5.700 5.700l1.100-1.100"/>')
+    ok=svg('<path d="M5 12.500l4.500 4.500L19 7.500"/>')
+    return f'<div class="share"><span role="status">مشاركة</span><a aria-label="مشاركة عبر واتساب" href="https://wa.me/?text={quote(t+chr(10)+u)}" target="_blank" rel="noopener">{wa}</a><a aria-label="مشاركة عبر إكس" href="https://x.com/intent/post?text={quote(t)}&amp;url={quote(u,safe="")}" target="_blank" rel="noopener">{x}</a><button type="button" data-url="{u}" aria-label="نسخ الرابط">{link}{ok}</button></div><script src="../copy.js"></script>'
 def page(path,title,body,desc,root='',img=''):
     PAGES.append(path); home=path=='index.html'; url="https://salehmedia1.com/"+('' if home else path)
     t=f'{NAME} | {ROLE}' if home else f'{title} | {NAME}'
