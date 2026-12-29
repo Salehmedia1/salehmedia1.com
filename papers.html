@@ -6,28 +6,109 @@
 <title>الصحف الورقية | صالح أحمد الشيخ</title>
 <meta name="description" content="أعداد الصحف السعودية الورقية اليومية في مكان واحد.">
 <link rel="canonical" href="https://salehmedia1.com/papers.html">
-<meta property="og:title" content="الصحف الورقية | صالح أحمد الشيخ">
-<meta property="og:description" content="أعداد الصحف السعودية الورقية اليومية في مكان واحد.">
-<meta property="og:url" content="https://salehmedia1.com/papers.html">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://salehmedia1.com/share.jpg?v=a0b3f12e">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="صالح أحمد الشيخ، أخصائي اتصال وإعلام">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.png" type="image/png" sizes="192x192">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=64499a34">
+<style>
+@font-face{font-family:"Site Arabic";font-weight:200 1000;font-display:swap;src:url(fonts/arabic.woff2) format("woff2")}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#f3f3f2;color:#1d1d1d;font:700 20px/1.6 "Site Arabic",Tahoma,sans-serif;touch-action:manipulation}
+.wait{visibility:hidden}
+main,.back{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px}
+main{z-index:2;pointer-events:none}
+h1{margin:0;font-size:clamp(46px,12.5vw,124px);font-weight:900;line-height:1.35;perspective:900px}
+h1 span{display:inline-block;transform-origin:50% 100%;animation:drop 1s both}
+h1 span:nth-child(1){color:#d99a06}h1 span:nth-child(2){animation-delay:.28s}h1 span:nth-child(3){animation-delay:.56s}
+@keyframes drop{0%{opacity:0;transform:translateY(-70vh) rotate(-14deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}55%{opacity:1;transform:scale(1.12,.78);animation-timing-function:ease-out}75%{transform:translateY(-24px) scale(.97,1.05);animation-timing-function:ease-in}100%{transform:none}}
+.soon{margin:18px 0 0;font-size:clamp(20px,4.5vw,34px);animation:rise .7s 1.35s both cubic-bezier(.16,1,.3,1)}
+button{pointer-events:auto;position:relative;margin-top:34px;min-width:190px;min-height:64px;border:0;background:#1d1d1d;color:#fff;font:800 25px "Site Arabic",Tahoma,sans-serif;cursor:pointer;animation:rise .7s 1.35s both cubic-bezier(.16,1,.3,1);transition:background .25s,color .25s}
+button::after{content:"";position:absolute;inset:-7px;border:3px solid #eeb422;animation:pulse 1.8s 2.2s infinite ease-out;opacity:0}
+button:hover{background:#eeb422;color:#1d1d1d}button:active{transform:scale(.95)}
+button:focus-visible{outline:3px solid #1d1d1d;outline-offset:4px}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}}
+@keyframes pulse{0%{opacity:.9;transform:scale(.96)}100%{opacity:0;transform:scale(1.18,1.4)}}
+.back{z-index:3;background:#eeb422;visibility:hidden;clip-path:circle(0 at var(--x,50%) var(--y,70%));transition:clip-path .9s cubic-bezier(.7,0,.2,1),visibility 0s .9s}
+.on .back{visibility:visible;clip-path:circle(150vmax at var(--x,50%) var(--y,70%));transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.back p{margin:0;font-size:clamp(34px,8vw,84px);font-weight:900;line-height:1.45;opacity:0}
+.on .back p{animation:rise .8s .55s both cubic-bezier(.16,1,.3,1);opacity:1}
+.bit{position:fixed;left:0;top:0;z-index:1;display:grid;place-items:center;border-radius:50%;background:#fff;color:#1d1d1d;box-shadow:0 6px 16px rgb(0 0 0/.12);will-change:transform}
+.bit:nth-of-type(odd){background:#eeb422}.bit svg{width:54%}
+@media(prefers-reduced-motion:reduce){h1 span,.soon,button,button::after,.on .back p{animation:none}.back,.on .back{transition:none}}
+</style>
 </head>
-<body>
-<div class="sheet">
-<header><div class="wrap bar"><a class="name" href="./"><b>صالح أحمد</b> <i>الشيخ</i><small>أخصائي اتصال وإعلام</small></a><nav aria-label="صفحات الموقع"><a href="./">الرئيسية</a><a href="works.html">الأعمال</a><a href="articles.html"><span>المقالات والتقارير</span><i aria-hidden="true">المقالات</i></a><a href="papers.html" aria-current=page><span>الصحف الورقية</span><i aria-hidden="true">الصحف</i></a><a href="photos.html"><span>كاميرا صالح</span><i aria-hidden="true">الكاميرا</i></a><a href="about.html"><span>نبذة عني</span><i aria-hidden="true">النبذة</i></a><a href="contact.html">التواصل</a></nav><a class="cv" href="Saleh-Alshaikh-CV.docx" download="السيرة الذاتية - صالح الشيخ.docx"><span><b>السيرة الذاتية</b><b aria-hidden="true">تم التحميل</b></span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g class="arrow"><path d="M12 3v11M7.5 10l4.5 4.5L16.5 10"/></g><path class="tray" d="M4 16v4h16v-4"/><path class="tick" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></a></div></header>
-<main class="wrap">
-<h1 class="title">الصحف الورقية</h1><p class="deck">أعداد الصحف السعودية كما تصدر على الورق. اختر الصحيفة ليفتح عددها.</p><p class="today" hidden></p><div class="papers"><a href="https://aawsat.com/files/pdf/issue17561/" target="_blank" rel="noopener"><small>لندن</small><b>الشرق الأوسط</b><i aria-hidden="true"></i><span>تصفح العدد</span></a><a href="https://www.okaz.com.sa/digital" target="_blank" rel="noopener"><small>جدة</small><b>عكاظ</b><i aria-hidden="true"></i><span>تصفح العدد</span></a><a href="https://www.al-jazirah.com/index.htm" target="_blank" rel="noopener"><small>الرياض</small><b>الجزيرة</b><i aria-hidden="true"></i><span>تصفح العدد</span></a><a href="https://www.alwatan.com.sa/print" target="_blank" rel="noopener"><small>أبها</small><b>الوطن</b><i aria-hidden="true"></i><span>تصفح العدد</span></a><a href="https://www.al-madina.com/issue" target="_blank" rel="noopener"><small>جدة</small><b>المدينة</b><i aria-hidden="true"></i><span>تصفح العدد</span></a><a href="https://www.pressreader.com/newspapers/n/alyaum/issues" target="_blank" rel="noopener"><small>الدمام</small><b>اليوم</b><i aria-hidden="true"></i><span>تصفح العدد</span></a><a href="https://makkahnewspaper.com/archive" target="_blank" rel="noopener"><small>مكة المكرمة</small><b>مكة</b><i aria-hidden="true"></i><span>تصفح العدد</span></a><a href="https://albiladdaily.com/pdfs/" target="_blank" rel="noopener"><small>جدة</small><b>البلاد</b><i aria-hidden="true"></i><span>تصفح العدد</span></a><a href="https://www.pressreader.com/newspapers/n/arab-news/issues" target="_blank" rel="noopener"><small>بالإنجليزية</small><b>عرب نيوز</b><i aria-hidden="true"></i><span>تصفح العدد</span></a></div><script>(function(){var t=document.querySelector('.today');t.textContent=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Riyadh'}).format(new Date());t.hidden=false;var d=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),n=17561+Math.round((Date.parse(d)-Date.parse('2026-12-27'))/864e5);if(n>17561)document.querySelector('.papers a[href*="aawsat"]').href='https://aawsat.com/files/pdf/issue'+n+'/'})()</script>
-</main>
-<footer><div class="wrap"><nav class="rel" aria-label="روابط ذات صلة"><b>روابط ذات صلة</b><div><a href="https://media.gov.sa/" target="_blank" rel="noopener">وزارة الإعلام</a><a href="https://www.spa.gov.sa/" target="_blank" rel="noopener">وكالة الأنباء السعودية (واس)</a><a href="https://x.com/CGCSaudi" target="_blank" rel="noopener">التواصل الحكومي</a><a href="https://sju.org.sa/" target="_blank" rel="noopener">هيئة الصحفيين السعوديين</a></div></nav><div class="end"><span>جميع الحقوق محفوظة، صالح الشيخ 2026</span><div class="social"><a href="tel:+966544490544" aria-label="الجوال"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><a href="mailto:salehmedia1@gmail.com" aria-label="البريد الإلكتروني"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a><a href="https://x.com/Salehmedia1" target="_blank" rel="noopener" aria-label="منصة إكس"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4.2L20 20h-4.2z"/><path d="M4.5 20l6.3-6.8M13.2 10.8 19.5 4"/></svg></a><a href="https://www.linkedin.com/in/saleh-alshaikh1" target="_blank" rel="noopener" aria-label="لينكدإن"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="2" d="M6 10v9M6 5.5v.1M11 19v-9M11 14a3.5 3.5 0 0 1 7 0v5"/></svg></a></div></div></div></footer>
-</div>
-<script src="reveal.js?v=8d7bdeb5"></script><script data-goatcounter="https://salehmedia1.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<body class="wait">
+<main><h1><span>الموقع</span> <span>تحت</span> <span>الصيانة</span></h1><p class="soon">نرجع لكم قريبًا</p></main>
+<div class="back" role="status"></div>
+<script>
+{
+  const salt = 'CWEKrYkv6iaYmYyCXsSslw==', iv = 'ahHB51j3uOeGzNoL', data = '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';
+  const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  // الدخول يبقى لهذه الزيارة فقط، ثم يرجع القفل على الجهاز نفسه
+  try { localStorage.removeItem('gate'); } catch {}
+  const store = { get() { try { return sessionStorage.getItem('gate'); } catch { return null; } }, set(v) { try { sessionStorage.setItem('gate', v); } catch {} } };
+  const open = async raw => {
+    const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    const page = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(iv) }, key, bytes(data)));
+    if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', () => setTimeout(r)));
+    document.open(); document.write(page); document.close();
+  };
+  // الرابط الخاص بصاحب الموقع: الرمز بعد علامة #
+  const enter = async () => {
+    const code = decodeURIComponent(location.hash.slice(1)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    if (/^\d{4,}$/.test(code)) {
+      history.replaceState(null, '', location.pathname);
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveBits']);
+      const raw = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(salt), iterations: 600000 }, base, 256));
+      try { await open(raw); store.set(btoa(String.fromCharCode(...raw))); return; } catch {}
+    }
+    const saved = store.get();
+    if (saved) try { await open(bytes(saved)); return; } catch {}
+    welcome();
+  };
+  addEventListener('hashchange', () => location.reload());
+
+  const welcome = () => {
+    document.body.classList.remove('wait');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const art = ['<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13.5 6.5l4 4"/>', '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>', '<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/>', '<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 8.5h7M7 12h7M7 15h4"/>', '<path d="M10 7H5v6h5zM10 13c0 2.5-1.5 4-4 4.5M19 7h-5v6h5zM19 13c0 2.5-1.5 4-4 4.5"/>'];
+    const small = innerWidth < 700, touch = { x: -999, y: -999 };
+    const bits = Array.from({ length: small ? 11 : 20 }, (_, i) => {
+      const el = document.createElement('div'), size = (small ? 40 : 54) * (.75 + (i * 7 % 10) / 14);
+      el.className = 'bit'; el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + art[i % 5] + '</svg>';
+      el.style.width = el.style.height = size + 'px';
+      document.body.append(el);
+      return { el, size, x: (i * .7549 + .1) % 1 * innerWidth, y: (i * .5698 + .55) % 1 * innerHeight, vx: (i % 2 ? 1 : -1) * (.25 + i % 4 * .12), vy: (i % 3 - 1) * .3 + .12, a: i * 40 };
+    });
+    // الأيقونات تطفو وتهرب من الإصبع أو المؤشر
+    const move = () => {
+      for (const b of bits) {
+        const dx = b.x - touch.x, dy = b.y - touch.y, d = Math.hypot(dx, dy) || 1;
+        if (d < 150) { b.vx += dx / d * (150 - d) / 90; b.vy += dy / d * (150 - d) / 90; }
+        const speed = Math.hypot(b.vx, b.vy);
+        if (speed > .55) { b.vx *= .95; b.vy *= .95; }
+        b.x += b.vx; b.y += b.vy; b.a += b.vx * .9;
+        const r = b.size / 2;
+        if (b.x < r) { b.x = r; b.vx = Math.abs(b.vx); } if (b.x > innerWidth - r) { b.x = innerWidth - r; b.vx = -Math.abs(b.vx); }
+        if (b.y < r) { b.y = r; b.vy = Math.abs(b.vy); } if (b.y > innerHeight - r) { b.y = innerHeight - r; b.vy = -Math.abs(b.vy); }
+        b.el.style.transform = 'translate(' + (b.x - r) + 'px,' + (b.y - r) + 'px) rotate(' + b.a + 'deg)';
+      }
+      if (!calm && !document.body.classList.contains('on')) requestAnimationFrame(move);
+    };
+    move();
+    addEventListener('pointermove', e => { touch.x = e.clientX; touch.y = e.clientY; });
+    addEventListener('pointerdown', e => { touch.x = e.clientX; touch.y = e.clientY; });
+    addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') touch.x = touch.y = -999; });
+    document.querySelector('button')?.addEventListener('click', e => {
+      if (document.body.classList.contains('on')) return;
+      const r = e.currentTarget.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, back = document.querySelector('.back');
+      back.style.setProperty('--x', x + 'px'); back.style.setProperty('--y', y + 'px');
+      back.innerHTML = '<p>نحسّن تجربة الموقع<br>وراجعين</p>';
+      document.body.classList.add('on');
+    });
+  };
+  enter();
+}
+</script>
 </body>
 </html>

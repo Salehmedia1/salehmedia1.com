@@ -252,6 +252,8 @@ if os.environ.get('GATE'):
     salt=hashlib.sha256(b'salehmedia1.com').digest()[:16]; key=hashlib.pbkdf2_hmac('sha256',os.environ['GATE'].encode(),salt,600000)
     gate=open('tools/gate.html',encoding='utf-8').read()
     for f in glob.glob('*.html')+glob.glob('articles/*.html'):
+        # العنوان والوصف وإثبات الملكية تبقى ظاهرة لقوقل أثناء القفل
+        head='\n'.join(re.findall(r'<title>.*?</title>|<meta name="(?:description|google-site-verification)"[^>]*>|<link rel="canonical"[^>]*>',open(f,encoding='utf-8').read()))
         iv=os.urandom(12); data=AESGCM(key).encrypt(iv,open(f,'rb').read(),None)
         root='../' if '/' in f else ''
-        open(f,'w',encoding='utf-8').write(gate.replace('{root}',root).replace('{salt}',b64(salt)).replace('{iv}',b64(iv)).replace('{data}',b64(data)))
+        open(f,'w',encoding='utf-8').write(gate.replace('{head}',head).replace('{root}',root).replace('{salt}',b64(salt)).replace('{iv}',b64(iv)).replace('{data}',b64(data)))
