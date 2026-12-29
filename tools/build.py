@@ -91,7 +91,7 @@ def page(path,title,body,desc,root='',img=''):
 </head>
 <body>
 <div class="sheet">
-<header><div class="wrap bar"><a class="name" href="{root or './'}"><b>صالح أحمد</b> <i>الشيخ</i><small>{ROLE}</small></a><nav aria-label="صفحات الموقع">{nav}</nav><a class="cv" role="link" aria-disabled="true"><span><b>السيرة الذاتية</b><b aria-hidden="true">تم التحميل</b></span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g class="arrow"><path d="M12 3v11M7.5 10l4.5 4.5L16.5 10"/></g><path class="tray" d="M4 16v4h16v-4"/><path class="tick" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></a></div></header>
+<header><div class="wrap bar"><a class="name" href="{root or './'}"><b>صالح أحمد</b> <i>الشيخ</i><small>{ROLE}</small></a><nav aria-label="صفحات الموقع">{nav}</nav><a class="cv" href="{root}Saleh-Alshaikh-CV.docx" download="السيرة الذاتية - صالح الشيخ.docx"><span><b>السيرة الذاتية</b><b aria-hidden="true">تم التحميل</b></span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g class="arrow"><path d="M12 3v11M7.5 10l4.5 4.5L16.5 10"/></g><path class="tray" d="M4 16v4h16v-4"/><path class="tick" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></a></div></header>
 {hero}<main class="wrap">
 {head}{body}
 </main>
