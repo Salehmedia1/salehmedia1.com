@@ -40,6 +40,8 @@ CONTACT=[("tel:+966544490544","الجوال","0544490544",'<path d="M5 4h4l2 5-2
 ("mailto:salehmedia1@gmail.com","البريد الإلكتروني","salehmedia1@gmail.com",'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>'),
 ("https://x.com/Salehmedia1","منصة إكس","@Salehmedia1",'<path d="M4 4h4.2L20 20h-4.2z"/><path d="M4.5 20l6.3-6.8M13.2 10.8 19.5 4"/>'),
 ("https://www.linkedin.com/in/saleh-alshaikh1","لينكدإن","saleh-alshaikh1",'<path stroke-width="2" d="M6 10v9M6 5.5v.1M11 19v-9M11 14a3.5 3.5 0 0 1 7 0v5"/>')]
+WA='<path d="M4 20l1.2-4.1A8 8 0 1 1 8.2 19z"/><path d="M9 8.6c-.3 3.4 3 6.700 6.400 6.400l.8-1.700-2.100-1.200-1 .9a4.500 4.500 0 0 1-2.100-2.100l.9-1-1.200-2.100z"/>'
+WHATS=("https://wa.me/966544490544","واتساب","0544490544",WA)  # في صفحة التواصل فقط
 ICONS='<div class="social">'+j(f'<a href="{u}" aria-label="{n}">{svg(p)}</a>' for u,n,_,p in CONTACT)+'</div>'
 NAV=[("index.html","الرئيسية"),("works.html","الأعمال"),("articles.html","المقالات والتقارير"),("papers.html","الصحف الورقية"),("photos.html","كاميرا صالح"),("media.html","إعلاميين سعوديين"),("about.html","نبذة عني"),("contact.html","التواصل")]
 # رموز متحركة جنب العناوين
@@ -59,7 +61,7 @@ WHO='<script type="application/ld+json">'+json.dumps({"@context":"https://schema
 PAGES=[]
 # زر المشاركة تحت كل مقال
 def share(t,u):
-    wa=svg('<path d="M4 20l1.2-4.1A8 8 0 1 1 8.2 19z"/><path d="M9 8.6c-.3 3.4 3 6.700 6.400 6.400l.8-1.700-2.100-1.200-1 .9a4.500 4.500 0 0 1-2.100-2.100l.9-1-1.200-2.100z"/>')
+    wa=svg(WA)
     x=svg(next(c[3] for c in CONTACT if c[1]=="منصة إكس"))
     link=svg('<path d="M10 14a4 4 0 0 0 5.700 0l3.100-3.100a4 4 0 0 0-5.700-5.700L12 6.300"/><path d="M14 10a4 4 0 0 0-5.700 0l-3.100 3.100a4 4 0 0 0 5.700 5.700l1.100-1.100"/>')
     ok=svg('<path d="M5 12.500l4.500 4.500L19 7.500"/>')
@@ -104,7 +106,7 @@ def page(path,title,body,desc,root='',img=''):
     # رقم نسخة لكل ملف حتى يصل التحديث للزائر فورًا
     out=re.sub(r'(href|src)="((?:\.\./)?)([\w-]+\.(?:css|js))"',lambda m:f'{m[1]}="{m[2]}{m[3]}?v={hashlib.md5(open(m[3],"rb").read()).hexdigest()[:8]}"',out)
     # إكس ولينكدإن في نافذة جديدة
-    out=re.sub(r'(<a [^>]*href="https://(?:x\.com|www\.linkedin\.com)/[^"]*")(?![^>]*target=)',r'\1 target="_blank" rel="noopener"',out)
+    out=re.sub(r'(<a [^>]*href="https://(?:x\.com|www\.linkedin\.com|wa\.me)/[^"]*")(?![^>]*target=)',r'\1 target="_blank" rel="noopener"',out)
     open(path,'w',encoding='utf-8').write(out)
 item=lambda w:f'<article class="row"><div><h3><a href="{W}article/{w[0]}">{e(w[2])}</a></h3><small>{day(w[1])}</small></div>{pic(w)}</article>'
 posts=[]
@@ -227,7 +229,7 @@ page('about.html','نبذة عني',f'''<div class="about"><div><p class="deck">
 <section><h2>الخبرات</h2><ol class="jobs">{j(f'<li><div>{j(f"<h3>{t}</h3><p>{o}</p><small>{y}</small>" for t,o,y in R)}</div><ul>{j(f"<li>{b}</li>" for b in B)}</ul></li>' for R,B in JOBS)}</ol></section>
 <div class="columns"><section><h2>المؤهل العلمي</h2><p>بكالوريوس اتصال وإعلام، جامعة طيبة. المعدل 4.25 من 5.</p></section><section><h2>المهارات</h2><ul class="lines">{j(f"<li>{s}</li>" for s in SKILLS)}</ul></section><section><h2>الدورات التدريبية والشهادات</h2><ul class="lines">{j(f"<li>{s}</li>" for s in COURSES)}</ul></section></div>
 <a class="btn" href="contact.html">تواصل معي</a>''',f'نبذة عن {NAME}: مسيرته وخبراته ومؤهلاته في الاتصال والإعلام.')
-page('contact.html','التواصل',f'<div class="contact">{j(f"""<a href="{u}">{svg(p)}<span><small>{n}</small><b dir="ltr">{v}</b></span></a>""" for u,n,v,p in CONTACT)}</div>',f'طرق التواصل مع {NAME}.')
+page('contact.html','التواصل',f'<div class="contact">{j(f"""<a href="{u}">{svg(p)}<span><small>{n}</small><b dir="ltr">{v}</b></span></a>""" for u,n,v,p in [CONTACT[0],WHATS]+CONTACT[1:])}</div>',f'طرق التواصل مع {NAME}.')
 
 # الصحف الورقية: كل رابط يفتح صفحة أعداد الصحيفة
 # الشرق الأوسط: رقم العدد يزيد واحدًا كل يوم، والعدد 17561 صدر في 2026-12-27
