@@ -150,9 +150,9 @@ h2.line{border-color:transparent!important;background:linear-gradient(var(--y),v
 /* كاميرا صالح */
 .cam{position:relative;display:inline-block;font-size:.86em;line-height:1.2;margin-inline-start:.3em}
 /* ومضة من عدسة الكاميرا كل 3 ثواني */
-.cam::before,.cam::after{content:"";position:absolute;left:50%;top:57%;pointer-events:none;opacity:0;z-index:2}
-.cam::before{width:3.4em;height:3.4em;margin:-1.7em;border-radius:50%;background:radial-gradient(circle,#fff 0 16%,rgb(255 224 120/.95) 30%,rgb(238 180 34/.45) 48%,transparent 70%);animation:glow 3s infinite}
-.cam::after{width:4.6em;height:4.6em;margin:-2.3em;background:linear-gradient(#fff,var(--y));clip-path:polygon(50% 0,53% 44%,68% 32%,56% 47%,100% 50%,56% 53%,68% 68%,53% 56%,50% 100%,47% 56%,32% 68%,44% 53%,0 50%,44% 47%,32% 32%,47% 44%);animation:rays 3s infinite}
+.cam::before,.cam::after{content:"";position:absolute;left:50%;top:42%;pointer-events:none;opacity:0;z-index:2}
+.cam::before{width:1.1em;height:1.1em;margin:-.55em;border-radius:50%;background:radial-gradient(circle,#fff 0 28%,rgb(255 255 255/.75) 45%,rgb(255 255 255/0) 70%);animation:glow 3s infinite}
+.cam::after{width:1.6em;height:1.6em;margin:-.8em;background:#fff;clip-path:polygon(50% 0,53% 44%,68% 32%,56% 47%,100% 50%,56% 53%,68% 68%,53% 56%,50% 100%,47% 56%,32% 68%,44% 53%,0 50%,44% 47%,32% 32%,47% 44%);animation:rays 3s infinite}
 @keyframes glow{0%{opacity:0;transform:scale(.1)}4%{opacity:1;transform:scale(1)}9%{opacity:.9}22%,100%{opacity:0;transform:scale(1.25)}}
 @keyframes rays{0%{opacity:0;transform:scale(.1)}5%{opacity:1;transform:scale(1)}18%,100%{opacity:0;transform:scale(1.15) rotate(12deg)}}
 .photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.photos a{position:relative;display:block;overflow:hidden}
