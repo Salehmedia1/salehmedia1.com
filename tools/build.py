@@ -2,6 +2,7 @@
 مقال جديد: ملف content/اسم-بالانجليزي.md أوله: العنوان، ثم التاريخ 2026-12-27، ثم الملخص، ثم سطر فارغ ثم الفقرات."""
 import glob, hashlib, html, json, os, re
 from datetime import date
+from urllib.parse import quote
 MONTHS="يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر".split()
 def day(s):
     y,m,d=map(int,s.split('-')); return f'{d} {MONTHS[m-1]} {y}'
@@ -56,6 +57,11 @@ SHORT={"المقالات والتقارير":"المقالات","الصحف ال
 # تعريف صاحب الموقع لمحركات البحث (لا يظهر للزائر)
 WHO='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://salehmedia1.com/#site","url":"https://salehmedia1.com/","name":NAME,"alternateName":"صالح الشيخ","inLanguage":"ar"},{"@type":"Person","@id":"https://salehmedia1.com/#saleh","name":NAME,"alternateName":["صالح الشيخ","Saleh Alshaikh"],"url":"https://salehmedia1.com/","image":"https://salehmedia1.com/img/hero.jpg","jobTitle":ROLE,"sameAs":[c[0] for c in CONTACT if c[0].startswith("https://")]}]},ensure_ascii=False)+'</script>\n'
 PAGES=[]
+# زر المشاركة تحت كل مقال
+def share(t,u):
+    wa=svg('<path d="M4 20l1.2-4.1A8 8 0 1 1 8.2 19z"/><path d="M9 8.6c-.3 3.4 3 6.700 6.400 6.400l.8-1.700-2.100-1.200-1 .9a4.500 4.500 0 0 1-2.100-2.100l.9-1-1.200-2.100z"/>')
+    x=svg(next(c[3] for c in CONTACT if c[1]=="منصة إكس"))
+    return f'<div class="share"><span>مشاركة</span><a aria-label="مشاركة عبر واتساب" href="https://wa.me/?text={quote(t+chr(10)+u)}" target="_blank" rel="noopener">{wa}</a><a aria-label="مشاركة عبر إكس" href="https://x.com/intent/post?text={quote(t)}&amp;url={quote(u,safe="")}" target="_blank" rel="noopener">{x}</a></div>'
 def page(path,title,body,desc,root='',img=''):
     PAGES.append(path); home=path=='index.html'; url="https://salehmedia1.com/"+('' if home else path)
     t=f'{NAME} | {ROLE}' if home else f'{title} | {NAME}'
@@ -76,6 +82,7 @@ def page(path,title,body,desc,root='',img=''):
 <meta property="og:type" content="website">
 {f'<meta property="og:image" content="https://salehmedia1.com/{img}">' if img else f'<meta property="og:image" content="{SHARE}">{chr(10)}<meta property="og:image:width" content="1200">{chr(10)}<meta property="og:image:height" content="630">{chr(10)}<meta property="og:image:alt" content="{NAME}، {ROLE}">'}
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{root}favicon.png" type="image/png" sizes="192x192">
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 {'<meta name="google-site-verification" content="gGu4VLebb7an8XRslXQ1RE2uL5oBTSvKbnqN37LP4EM">'+chr(10)+WHO if home else ""}<link rel="preload" href="{root}fonts/arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}style.css">
@@ -109,7 +116,7 @@ posts.sort(reverse=True)
 apic=lambda g:f'img/a/{g}.jpg' if os.path.exists(f'img/a/{g}.jpg') else ''
 os.makedirs('articles',exist_ok=True)
 for d,slug,t,s,text in posts:
-    page(f'articles/{slug}.html',t,f'<div class="read"><small>{day(d)}</small><p class="deck">{e(s)}</p>{f'<img class="lead" src="../{apic(slug)}" alt="{e(t)}">' if apic(slug) else ''}'+j(f'<p>{e(p)}</p>' for p in text.split('\n\n'))+'</div>',s,'../',apic(slug))
+    page(f'articles/{slug}.html',t,f'<div class="read"><small>{day(d)}</small><p class="deck">{e(s)}</p>{f'<img class="lead" src="../{apic(slug)}" alt="{e(t)}">' if apic(slug) else ''}'+j(f'<p>{e(p)}</p>' for p in text.split('\n\n'))+share(t,f'https://salehmedia1.com/articles/{slug}.html')+'</div>',s,'../',apic(slug))
 plist=lambda P:j(f'<article>{f"<a href=\"articles/{g}.html\" tabindex=\"-1\" aria-hidden=\"true\"><img class=\"thumb\" src=\"{apic(g)}\" alt=\"\" loading=\"lazy\"></a>" if apic(g) else ""}<h3><a href="articles/{g}.html">{e(t)}</a></h3><small>{day(d)}</small><p>{e(s)}</p></article>' for d,g,t,s,_ in P)
 photo=f'<img class="portrait" src="photo.jpg" alt="صورة {NAME}">' if os.path.exists('photo.jpg') else ''
 TV=[("قناة العربية","UCahpxixMCwoANAftn6IxkTg"),("قناة الإخبارية","UCV01ajGl6nt09h40iDoHDNg")]
