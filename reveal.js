@@ -15,9 +15,22 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   addEventListener('beforeprint', rest);
   document.addEventListener('focusin', e => { const el = e.target.closest('.rv'); if (el) show([el]); });
 }
-// زر السيرة: علامة صح بعد الضغط
-document.querySelector('.cv[href]')?.addEventListener('click', e => {
-  const b = e.currentTarget; b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 2600);
+// زر السيرة: يحفظ الملف مباشرة بدل عرضه في المتصفح، ثم علامة صح. المتصفحات داخل التطبيقات يبقى لها الرابط العادي
+document.querySelector('.cv[href]')?.addEventListener('click', async e => {
+  const b = e.currentTarget, done = () => { b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 2600); };
+  const inApp = /iPhone|iPad/.test(navigator.userAgent) && !/Safari\//.test(navigator.userAgent) || /; wv\)/.test(navigator.userAgent);
+  if (inApp || !window.fetch) return done();
+  e.preventDefault();
+  try {
+    const r = await fetch(b.href);
+    if (!r.ok) throw 0;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: 'application/octet-stream' }));
+    a.download = b.download;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    done();
+  } catch { location.href = b.href; }
 });
 // قائمة الأقسام: بعد تجاوز الهيدر تثبت أعلى الشاشة مصغّرة، ومكان الهيدر يبقى محجوزًا حتى لا تقفز الصفحة
 {
