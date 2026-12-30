@@ -149,10 +149,8 @@ for i in PHOTOS:
             m=ImageOps.exif_transpose(Image.open(f'img/p/{i}.jpg')).convert('RGB'); m.resize((w,round(m.height*w/m.width)),Image.LANCZOS).save(f'img/p/s/{i}-{w}.jpg',quality=80,optimize=True,progressive=True)
 shots=lambda P:'<div class="photos">'+j(f'<a href="img/p/{i}.jpg"><img src="img/p/s/{i}-560.jpg" srcset="img/p/s/{i}-560.jpg 560w, img/p/s/{i}-1120.jpg 1120w" sizes="(max-width:1180px) 48vw, 550px" alt="من تصوير {NAME}" width="{size("p/"+i)[0]}" height="{size("p/"+i)[1]}" loading="lazy"></a>' for i in P)+'</div>'
 camera=f'<section class="camera"><h2><a href="photos.html">كاميرا صالح{CAM}</a></h2>{shots(PHOTOS[:4])}<div class="more"><a class="next" href="photos.html">المزيد</a></div></section>'
-# مقالات تظهر في أبرز الأعمال بالرئيسية بدل جديد المقالات (صفحتها ورابطها كما هما)، وصورتها المربعة img/a/اسم-المقال-sq.jpg
-FEATURED=['saudi-state-300-years']
-feed=[x for x in posts if x[1] not in FEATURED]
-latest=f'<section><h2><a href="articles.html">جديد المقالات</a></h2><div class="three">{plist(feed[:3])}</div></section>' if feed else ''
+# كل ما ينشر يظهر في أبرز الأعمال بالرئيسية، الأحدث أولًا (صفحته ورابطه كما هما)، وصورته المربعة img/a/اسم-المقال-sq.jpg
+latest=''
 hot=BIO.replace('التحرير الصحفي','<a href="works.html">التحرير الصحفي</a>').replace('الرصد والتحليل الإعلامي','<a href="about.html">الرصد والتحليل الإعلامي</a>')
 tick='<section class="ticker" aria-label="آخر الأخبار" hidden><div class="wrap"><b>آخر الأخبار</b><div class="run"><ul></ul></div><button type="button" aria-label="إيقاف الشريط">❚❚</button></div></section><script src="ticker.js"></script>'
 now='<div class="now" hidden><div class="wrap"><b></b><span></span><span></span><time></time></div></div><script src="clock.js"></script>'
@@ -171,7 +169,7 @@ def fcard(d,g,t):
     sq=f'img/a/{g}-sq.jpg'
     img=f'<a class="pic" href="articles/{g}.html" tabindex="-1" aria-hidden="true"><img src="{sq}?v={hashlib.md5(open(sq,"rb").read()).hexdigest()[:6]}" alt="" width="400" height="400" loading="lazy"></a>' if os.path.exists(sq) else ''
     return f'<article class="card {size}{"" if img else " solo"}"><div><h3><a href="articles/{g}.html">{e(t)}</a></h3></div>{img}</article>'
-cards=j(fcard(d,g,t) for d,g,t,s,_ in posts if g in FEATURED)+j(card(k,w,False) for k,w in TOP)  # الرئيسية بلا تواريخ
+cards=j(fcard(d,g,t) for d,g,t,s,_ in posts)+j(card(k,w,False) for k,w in TOP)  # الرئيسية بلا تواريخ
 tweets=j(f'<li><a href="https://x.com/Salehmedia1/status/{i}">{e(t)}</a><small>{day(d).rsplit(" ",1)[0]}</small></li>' for i,d,t in TWEETS)
 # إعلاميين سعوديين: (رمز بالإنجليزي، الاسم، الصفة، نبذة مختصرة للرئيسية، [فقرات التفاصيل]، [(السنة، المحطة)]، رابط حسابه أو "")، والصورة في img/m/الرمز.jpg
 MEDIA=[
