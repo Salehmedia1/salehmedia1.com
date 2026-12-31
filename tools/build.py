@@ -100,7 +100,7 @@ def page(path,title,body,desc,root='',img=''):
 </main>
 <footer><div class="wrap">{LINKS}<div class="end"><span>جميع الحقوق محفوظة، صالح الشيخ 2026</span>{ICONS}</div></div></footer>
 </div>
-<script src="{root}reveal.js"></script>{f'<script data-goatcounter="https://{GOAT}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if GOAT else ''}
+{'<script src="motion.js"></script><script src="moves.js"></script>' if home else ''}<script src="{root}reveal.js"></script>{f'<script data-goatcounter="https://{GOAT}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if GOAT else ''}
 </body>
 </html>
 '''
